@@ -11,6 +11,9 @@ const PER_BYN = 17; // звёзд за 1 BYN для «назови самолё�
 const cors = { 'access-control-allow-origin': ORIGIN, 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS' };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...cors } });
 const cut = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+// имена видны всем на карте: мат заменяем нейтральным именем
+const BAD = /(^|[^а-яё])((за|на|вы|от|до|у|про|по|разъ?|съ)?[её]б[алнуё]|(на|по|о)?ху[йеёяию](?!дож)|(за|от|рас|с)?пизд|бля(?![а-яё])|бля[дт]|муда[кч]|пид[оа]р|залуп|сук[аи](?![а-яё])|шлюх|fuck|n[i1]gg|dick(?![a-z])|cunt|bitch)/i;
+const okName = n => BAD.test(String(n).toLowerCase()) ? 'Тайный пассажир' : n;
 const first = n => cut(n, 28).split(' ')[0] || 'Пассажир';
 
 const pack = o => { let b = ''; new TextEncoder().encode(JSON.stringify(o)).forEach(x => b += String.fromCharCode(x)); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -21,7 +24,11 @@ const api = async (env, method, body) => {
   const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   return r.json();
 };
-const say = (env, chat, text, extra = {}) => api(env, 'sendMessage', { chat_id: chat, text, link_preview_options: { is_disabled: true }, ...extra });
+// если Telegram не примет кнопки, текст со ссылкой всё равно дойдёт
+const say = async (env, chat, text, extra = {}) => {
+  const b = { chat_id: chat, text, link_preview_options: { is_disabled: true } }, a = await api(env, 'sendMessage', { ...b, ...extra });
+  return a.ok || !extra.reply_markup ? a : api(env, 'sendMessage', b);
+};
 
 // секрет для адреса /hook выводится из токена, отдельно хранить его не нужно
 const hookKey = async env => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hook:' + env.BOT_TOKEN)))].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -36,9 +43,10 @@ const tell = async (env, text) => { const id = await adminId(env); if (id) await
 
 const load = async env => (await env.KV.get('state', 'json')) || { total: 0, top: null, flights: [] };
 const save = (env, s) => env.KV.put('state', JSON.stringify(s));
+const best = s => { const b = s.flights.reduce((a, y) => !a || y.s > a.s ? y : a, null); return b && { n: b.n, s: b.s, url: '' }; };
 // добавить самолёт в общий счёт и на карту
-const board = async (env, name, sum, url = '') => {
-  const s = await load(env);
+const board = async (env, raw, sum, url = '') => {
+  const s = await load(env), name = okName(raw);
   s.total += sum; s.flights.push({ n: name, s: sum }); s.flights = s.flights.slice(-200);
   let star = false;
   if (Date.now() < Date.UTC(2026, 11, 31, 21) && (!s.top || sum >= s.top.s + 5)) { s.top = { n: name, s: sum, url: /^https:\/\//.test(url) ? url : '' }; star = true; }
@@ -67,10 +75,13 @@ async function message(env, m) {
     if (!o) { await say(env, chat, `Оплата прошла, но заказ не нашёлся. Напиши ${HUMAN}, всё решим.`); await tell(env, `Оплата без заказа: ${p.telegram_payment_charge_id}`); return; }
     if (o.kind == 'plane') {
       const { star } = await board(env, o.name, o.sum, o.url);
-      await say(env, chat, `Борт «${o.name}» в воздухе!${star ? ' И звезда на ёлке теперь твоя.' : ''}\n\n${SITE}#map`);
+      await say(env, chat, `Борт «${okName(o.name)}» в воздухе!${star ? `\n\nЗвезда на ёлке теперь твоя. Хочешь ссылку на ней? Пришли адрес страницы ${HUMAN}.` : ''}`, { reply_markup: { inline_keyboard: [[{ text: 'Увидеть на карте', url: SITE + '#map' }]] } });
     } else {
       await board(env, first(o.d.n), CLASS[o.d.c][1]);
-      await say(env, chat, `Билет готов! Отправь эту ссылку другу:\n\n${SITE}#b=${pack(o.d)}\n\nСамолёт уже на карте: ${SITE}#map`);
+      const link = `${SITE}#b=${pack(o.d)}`;
+      await say(env, chat, `Билет готов! ${o.d.f ? 'Отправь эту ссылку: ' + o.d.n + ' пройдёт посадку и увидит, что внутри.' : 'Открой ссылку и проходи на посадку.'}\n\n${link}\n\nСамолёт появится на карте в течение минуты.`, { reply_markup: { inline_keyboard: [
+        [{ text: 'Отправить другу', url: 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Тебе билет в 2027. Проходи на посадку') }],
+        [{ text: 'Самолёт на карте', url: SITE + '#map' }]] } });
     }
     await tell(env, `Оплачено: ${p.total_amount} звёзд, ${o.kind == 'plane' ? 'самолёт ' + o.name : 'билет ' + o.d.n}\nВозврат: /refund ${m.from.id} ${p.telegram_payment_charge_id}`);
     return;
@@ -79,8 +90,9 @@ async function message(env, m) {
   if (text.startsWith('/start')) {
     const id = text.split(' ')[1];
     const o = id && /^[a-z0-9]{8,32}$/.test(id) ? await env.KV.get('order:' + id, 'json') : null;
-    if (o) return invoice(env, chat, id, o);
-    if (admin) return say(env, chat, 'Привет, капитан! Я узнал тебя.\n\nПерешли мне текст заказа, и я сделаю ссылку.\n/add Саша 50 https://… добавить самолёт\n/undo убрать последний\n/stat сколько собрано');
+    if (o) { const i = await invoice(env, chat, id, o); return i.ok ? i : say(env, chat, `Счёт не создался. Напиши ${HUMAN}, оформим вручную.`); }
+    if (id) return say(env, chat, 'Этот заказ устарел. Собери билет ещё раз, это минута.', { reply_markup: { inline_keyboard: [[{ text: 'Собрать билет', url: SITE }]] } });
+    if (admin) return say(env, chat, 'Привет, капитан! Я узнал тебя.\n\nПерешли мне текст заказа, и я сделаю ссылку.\n/add Саша 50 https://… добавить самолёт\n/del Саша убрать самолёт\n/link https://… ссылка на звезде\n/undo убрать последний\n/stat сколько собрано');
     return say(env, chat, 'Привет! Это касса «Оливье Авиа».\n\nСобери билет на сайте, и я сразу пришлю ссылку для друга.', { reply_markup: { inline_keyboard: [[{ text: 'Собрать билет', url: SITE }]] } });
   }
   if (text == '/terms') return say(env, chat, TERMS);
@@ -98,10 +110,12 @@ async function message(env, m) {
     }
     let q;
     if ((q = text.match(/^\/add\s+(.+?)\s+(\d{1,5})(?:\s+(https:\/\/\S+))?$/))) { const { s, star } = await board(env, cut(q[1], 30), +q[2], q[3]); return say(env, chat, `Готово. Собрано ${s.total} BYN${star ? ', звезда у ' + s.top.n : ''}.`); }
-    if (text == '/undo') { const s = await load(env), x = s.flights.pop(); if (x) { s.total -= x.s; if (s.top && s.top.n == x.n && s.top.s == x.s) { const b = s.flights.reduce((a, y) => !a || y.s > a.s ? y : a, null); s.top = b && { n: b.n, s: b.s, url: '' }; } await save(env, s); } return say(env, chat, x ? `Убрал «${x.n}», ${x.s} BYN. Осталось ${s.total}.` : 'Убирать нечего.'); }
+    if (text == '/undo') { const s = await load(env), x = s.flights.pop(); if (x) { s.total -= x.s; if (s.top && s.top.n == x.n && s.top.s == x.s) s.top = best(s); await save(env, s); } return say(env, chat, x ? `Убрал «${x.n}», ${x.s} BYN. Осталось ${s.total}.` : 'Убирать нечего.'); }
+    if ((q = text.match(/^\/del\s+(.+)$/))) { const s = await load(env), n = q[1].trim().toLowerCase(), i = s.flights.map(x => x.n.toLowerCase()).lastIndexOf(n); if (i < 0) return say(env, chat, `Не нашёл «${q[1]}». Имя нужно точно как на карте.`); const [x] = s.flights.splice(i, 1); s.total -= x.s; if (s.top && s.top.n == x.n && s.top.s == x.s) s.top = best(s); await save(env, s); return say(env, chat, `Убрал «${x.n}», ${x.s} BYN. Осталось ${s.total}.`); }
+    if ((q = text.match(/^\/link(?:\s+(https:\/\/\S+))?$/))) { const s = await load(env); if (!s.top) return say(env, chat, 'Звезда пока свободна.'); s.top.url = q[1] || ''; await save(env, s); return say(env, chat, q[1] ? `Ссылка на звезде: ${q[1]}` : 'Ссылка со звезды убрана.'); }
     if (text == '/stat') { const s = await load(env); return say(env, chat, `Собрано: ${s.total} BYN\nСамолётов: ${s.flights.length}\nЗвезда: ${s.top ? s.top.n + ', ' + s.top.s + ' BYN' : 'свободна'}`); }
     if ((q = text.match(/^\/refund\s+(\d+)\s+(\S+)$/))) { const r = await api(env, 'refundStarPayment', { user_id: +q[1], telegram_payment_charge_id: q[2] }); return say(env, chat, r.ok ? 'Звёзды возвращены. Самолёт убирается отдельно, командой /undo, если он последний.' : 'Не вышло: ' + r.description); }
-    if (text == '/help') return say(env, chat, 'Перешли мне текст заказа, и я сделаю ссылку.\n/add Саша 50 https://… добавить самолёт\n/undo убрать последний\n/stat сколько собрано');
+    if (text == '/help') return say(env, chat, 'Перешли мне текст заказа, и я сделаю ссылку.\n/add Саша 50 https://… добавить самолёт\n/del Саша убрать самолёт\n/link https://… ссылка на звезде\n/undo убрать последний\n/stat сколько собрано');
   }
   return say(env, chat, `Я умею только оформлять билеты. Собрать свой: ${SITE}\nЖивой человек: ${HUMAN}`);
 }
@@ -115,9 +129,10 @@ export default {
     if (u.pathname == '/order' && req.method == 'POST') {
       const raw = await req.text(); if (raw.length > 3000) return json({ error: 'big' }, 413);
       let b; try { b = JSON.parse(raw); } catch { return json({ error: 'json' }, 400); }
+      if (b.kind != 'plane' && b.d?.c == 'g') return json({ error: 'group' }, 400); // групповой билет собирает человек
       const id = crypto.randomUUID().replace(/-/g, '').slice(0, 20);
       const o = b.kind == 'plane'
-        ? { kind: 'plane', name: cut(b.name, 30) || 'Без имени', sum: Math.min(5000, Math.max(1, Math.round(+b.sum || 1))), url: /^https:\/\//.test(b.url || '') ? cut(b.url, 200) : '' }
+        ? { kind: 'plane', name: cut(b.name, 30) || 'Без имени', sum: Math.min(588, Math.max(1, Math.round(+b.sum || 1))), url: '' }
         : { kind: 'ticket', d: clean(b.d || {}) };
       await env.KV.put('order:' + id, JSON.stringify(o), { expirationTtl: 604800 });
       return json({ id });
@@ -148,7 +163,17 @@ export default {
       const me = await api(env, 'getMe', {});
       const a = await api(env, 'setWebhook', { url: u.origin + '/hook', secret_token: await hookKey(env), allowed_updates: ['message', 'callback_query', 'pre_checkout_query'] });
       await api(env, 'setMyCommands', { commands: [{ command: 'start', description: 'Собрать билет' }, { command: 'terms', description: 'Условия' }, { command: 'paysupport', description: 'Вопросы по оплате' }] });
-      return json({ ok: a.ok, bot: me.result?.username, description: a.description });
+      const about = await api(env, 'setMyShortDescription', { short_description: 'Шуточная авиакомпания. Именной билет в 2027 с подарком внутри.' });
+      await api(env, 'setMyDescription', { description: 'Рейс 2026 → 2027.\n\nСобери именной билет на сайте, спрячь внутрь подарок и отправь другу. Он пройдёт посадку и увидит, что внутри.\n\nЖми «Старт».' });
+      let photo = !!(await env.KV.get('photo'));
+      if (!photo) try {
+        const img = await fetch(SITE + 'avatar.jpg');
+        if (img.ok) {
+          const f = new FormData(); f.append('photo', JSON.stringify({ type: 'static', photo: 'attach://a' })); f.append('a', new Blob([await img.arrayBuffer()], { type: 'image/jpeg' }), 'a.jpg');
+          photo = (await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setMyProfilePhoto`, { method: 'POST', body: f })).json()).ok; if (photo) await env.KV.put('photo', '1');
+        }
+      } catch {}
+      return json({ ok: a.ok, bot: me.result?.username, description: a.description, owner: !!(await adminId(env)), about: about.ok, photo });
     }
     return new Response('Оливье Авиа', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   }
