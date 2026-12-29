@@ -109,6 +109,7 @@ form :focus-visible{outline-color:var(--pink)}
 <button type="button" id="rnd" class="ghost">Придумать за меня</button></div></details>
 <button type="button" id="eye" class="ghost">Посмотреть, что увидит друг</button>
 <a class="btn" id="ord" target="_blank" rel="noopener" href="https://t.me/Vadia328">Заказать</a>
+<button type="button" id="sta" class="ghost">Оплатить звёздами</button>
 <button type="button" id="png" hidden>Скачать билет</button>
 <p id="ok" role="status" style="font-size:15px"></p>
 </form>
@@ -248,7 +249,7 @@ footer{background:var(--m);color:var(--pine);padding:26px max(5vw,16px);font-wei
 <section class="band tip"><div class="in"><div><h2>Назови самолёт как хочешь</h2><p>Сумму выбираешь сам: чем щедрее, тем больше самолёт. Всё идёт в общий счёт и открывает новое на карте.</p></div>
 <div class="own"><label for="bn">Имя самолёта<input type="text" id="bn" maxlength="26" value="Борт «Саша Мандаринов»"></label>
 <label for="sm">Сколько не жалко, BYN<input type="number" id="sm" inputmode="numeric" min="1" max="5000" value="20"></label>
-<ol id="lv3"></ol><div class="two"><a class="btn" id="ord2" target="_blank" rel="noopener" href="https://t.me/Vadia328">Поднять борт</a><button type="button" id="see">Посмотреть на карте</button></div></div></div></section>
+<ol id="lv3"></ol><div class="two"><a class="btn" id="ord2" target="_blank" rel="noopener" href="https://t.me/Vadia328">Поднять борт</a><button type="button" id="sta2">Звёздами Telegram</button><button type="button" id="see">Посмотреть на карте</button></div><p id="ok2" role="status" style="grid-column:1/-1;margin:0"></p></div></div></section>
 <section class="band corp"><div class="in"><div><h2>Чартер для команды</h2><p>Билеты с логотипом и шуткой про каждого, до 20 человек. Готово в день заказа, удобно кинуть в рабочий чат.</p></div><div style="display:grid;gap:14px"><p class="u" style="font-size:clamp(34px,5vw,54px);margin:0">90 BYN</p><a class="btn" target="_blank" rel="noopener" href="https://t.me/Vadia328?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%87%D0%B0%D1%80%D1%82%D0%B5%D1%80%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%20%D0%9D%D0%B0%D1%81%20">Заказать чартер</a></div></div></section>
 <style>
 .faq{background:var(--paper)}
@@ -260,7 +261,7 @@ footer{background:var(--m);color:var(--pine);padding:26px max(5vw,16px);font-wei
 </style>
 <section class="band faq"><div class="in"><h2>Перед вылетом</h2><div>
 <details open><summary>А настоящий подарок где?</summary><p>Его даришь ты: поездку, ужин, деньги или обещание. Билет красиво об этом сообщает.</p></details>
-<details><summary>Как оплатить?</summary><p>Переводом на белорусскую карту. Реквизиты пришлём в Telegram после заказа.</p></details>
+<details><summary>Как оплатить?</summary><p>Двумя способами. Картой: заказ уходит нам в Telegram, в ответ пришлём реквизиты белорусской карты, а после перевода ссылку. Звёздами Telegram: платишь прямо в боте, ссылка приходит сразу, в любое время суток. «Вся компания» и чартер оформляются только через личное сообщение.</p></details>
 <details><summary>Что значит «ровно в полночь»?</summary><p>Ссылку можно отправить заранее. До 00:00 1 января друг видит обратный отсчёт, потом открывается посадка.</p></details>
 <details><summary>Кто увидит имя на карте?</summary><p>Все, кто откроет сайт. Пишем только имя или ник, без фамилии. Можно попросить не добавлять самолёт. Подарок на карте не показываем.</p></details>
 <details><summary>Салют точно будет?</summary><p>Да, в полночь 31 декабря его увидит каждый, кто откроет карту. С каждым открытым этапом залпов больше, а на 5000 BYN салют накроет всю планету, и в небе появятся имена пассажиров.</p></details>
@@ -285,6 +286,9 @@ const L=[[1,'от 1','самолёт с именем на карте и ламп
 $('lv3').innerHTML=L.map(l=>`<li><b>${l[1]}</b><span>${l[2]}</span></li>`).join('');
 const own=()=>{const n=Math.max(0,+$('sm').value||0);let j=-1;L.forEach((l,i)=>{if(l[0]&&n>=l[0])j=i});[...$('lv3').children].forEach((e,i)=>e.classList.toggle('on',i==j));window.setBoard?.($('bn').value.trim()||'Борт без имени',tipOn?n:+T[cur()][1],tipOn)};let tipOn=false;
 window.syncBoard=own;$('bn').addEventListener('input',own);$('sm').addEventListener('input',()=>{tipOn=true;own()});$('see').addEventListener('click',()=>{tipOn=true;own();window.focusBoard?.()});
+// оплата звёздами: заказ сохраняется у бота, дальше счёт в Telegram
+const API='https://olivie.websssites.workers.dev',BOT='olivie_avia_bot',SR={b:150,j:250},PB=17;
+const stars=async(btn,out,body)=>{const was=btn.textContent;btn.disabled=true;btn.textContent='Готовим счёт…';out.textContent='';try{const q=await fetch(API+'/order',{method:'POST',body:JSON.stringify(body),signal:AbortSignal.timeout?.(9000)}),o=await q.json();if(!o.id)throw 0;out.textContent='Открываем Telegram. Нажми «Старт», и бот пришлёт счёт.';location.href=`https://t.me/${BOT}?start=${o.id}`}catch(e){out.textContent='Не получилось связаться с ботом. Попробуй ещё раз или закажи с оплатой картой.'}btn.disabled=false;btn.textContent=was};
 const WHO='Vadia328',tg=m=>`https://t.me/${WHO}?text=${encodeURIComponent(m)}`;
 const pack=o=>{let b='';new TextEncoder().encode(JSON.stringify(o)).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unpack=q=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));
@@ -296,12 +300,13 @@ $('ps').dataset.c=c;$('cl').textContent=t[0];$('pn').textContent=$('p2').textCon
 $('pl').textContent=$('lv').value.trim()||'всё лишнее';$('pt').textContent=$('tk').value.trim()||'всё хорошее';
 const s=c=='e'?'38Е, у туалета':S[[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%S.length];
 $('st').textContent=s;$('s2').textContent=s.split(',')[0];const su=c!='e'&&gfOn();$('mt').textContent=su?'Подарок внутри':'На борту';$('ml').textContent=su?'откроется после посадки':t[3];const gf=$('g1').checked;$('frl').hidden=$('gi').parentNode.hidden=!gf;$('ad').textContent=[gf&&$('fr').value.trim()?'Подарок. Дарит '+$('fr').value.trim():'',t[4]].filter(Boolean).join('. ');$('ok').textContent='';
-$('wh').hidden=!gf||c=='e';$('eye').hidden=c=='e';$('ord').hidden=c=='e';$('png').hidden=c!='e';$('ord').textContent=`Заказать за ${t[1]} BYN`;$('ord').href=tg(msg())};
+$('wh').hidden=!gf||c=='e';$('eye').hidden=c=='e';$('ord').hidden=c=='e';$('png').hidden=c!='e';$('sta').hidden=!SR[c];$('sta').textContent=`Или ${SR[c]} звёзд Telegram, сразу`;$('ord').textContent=`Заказать за ${t[1]} BYN`;$('ord').href=tg(msg())};
 const data=()=>({n:$('nm').value.trim()||'Друг',f:$('g1').checked?$('fr').value.trim():'',g:gfOn()||'',l:$('lv').value.trim(),t:$('tk').value.trim(),m:$('w1').checked&&$('g1').checked?1:0,c:cur()});
 const msg=()=>{const d=data();return `Привет! Хочу билет в 2027.\nКласс: ${T[d.c][0]}, ${T[d.c][1]} BYN\nЛетит: ${d.n}${d.f?'\nДарит: '+d.f:''}${d.g?'\nПодарок: '+d.g:''}${d.m?'\nОткрыть: ровно в полночь':''}\nКод: ${pack(d)}`};
 $('f').addEventListener('input',draw);$('nm').addEventListener('input',()=>{$('bn').value=`Борт «${$('nm').value.trim()||'Без имени'}»`;own()});$('tar').addEventListener('change',()=>{tipOn=false;draw();own()});
 $('rnd').addEventListener('click',()=>{k=(k+1)%R.length;for(const[i,v]of[['lv',R[k][0]],['tk',R[k][1]]]){$(i).value=v;$(i).dispatchEvent(new Event('input',{bubbles:true}))}});
 $('f').addEventListener('submit',e=>e.preventDefault());
+const exOk={};$('sta').addEventListener('click',()=>{const g=$('g1').checked,bad=[['nm',['','Саша Мандаринов'],'Сейчас там пример. Впиши, кто летит.',1],['gi',['Выходные в горах, 16 января'],'Это пример подарка. Впиши свой. Если всё верно, нажми ещё раз.',0],['fr',['Лёша'],'Проверь, от кого подарок. Если всё верно, нажми ещё раз.',0]].find(([k,v,,must])=>(k=='nm'||g)&&v.includes($(k).value.trim())&&(must||!exOk[k]));if(bad){exOk[bad[0]]=1;$(bad[0]).focus();$(bad[0]).select();$('ok').textContent=bad[2];return}stars($('sta'),$('ok'),{d:data()})});$('sta2').addEventListener('click',()=>stars($('sta2'),$('ok2'),{kind:'plane',name:$('bn').value.trim(),sum:Math.max(1,Math.round(+$('sm').value||1))}));
 $('ord').addEventListener('click',()=>copy(msg(),'Заказ уже в Telegram, осталось отправить. Если он пустой, вставь текст: мы его скопировали.'));
 // картинка билета
 const wrap=(x,q,X,Y,W,lh,max)=>{let l='',n=0;for(const w of String(q).split(' ')){if(l&&x.measureText(l+' '+w).width>W){x.fillText(l,X,Y+n++*lh);l=w;if(n>=max)return}else l=l?l+' '+w:w}x.fillText(l,X,Y+n*lh)};
@@ -324,8 +329,9 @@ return new Promise(q=>c.toBlob(q,'image/png'))};
 let dl=null;const ready=window.claude?.use?window.claude.use('downloads').then(x=>dl=x,()=>{}):0;
 const save=async(d,out)=>{out.textContent='Печатаем билет…';try{const b=await picture(d),name='bilet-v-2027.png';if(window.claude?.use){if(!dl)await Promise.race([ready,new Promise(q=>setTimeout(q,4000))]);if(!dl){out.textContent='На опубликованном сайте билет скачается картинкой. Здесь просмотр этого не разрешает.';return}await dl.save({filename:name,data:b})}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}out.textContent='Готово. Кидай в чат, пусть завидуют.'}catch(e){out.textContent='Не сохранилось. Попробуй ещё раз.'}};
 $('png').addEventListener('click',()=>save(data(),$('ok')));
-const ord2=()=>{$('ord2').href=tg(`Привет! Хочу назвать самолёт.\nИмя: ${$('bn').value.trim()||'Без имени'}\nСумма: ${Math.max(1,+$('sm').value||1)} BYN\nМоя ссылка для звезды, если заплачу больше всех: `)};
+const ord2=()=>{const S2=Math.max(1,Math.round(+$('sm').value||1));$('sta2').hidden=S2>588;$('sta2').textContent=`Или ${S2*PB} ${zv(S2*PB)}`;$('ord2').textContent=`Поднять борт за ${S2} BYN`;$('ok2').textContent='';$('ord2').href=tg(`Привет! Хочу назвать самолёт.\nИмя: ${$('bn').value.trim()||'Без имени'}\nСумма: ${Math.max(1,+$('sm').value||1)} BYN\nМоя ссылка для звезды, если заплачу больше всех: `)};
 $('bn').addEventListener('input',ord2);$('sm').addEventListener('input',ord2);$('nm').addEventListener('input',ord2);
+const zv=n=>n%10==1&&n%100!=11?'звезда':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'звезды':'звёзд';
 const tick=()=>{const d=new Date(2027,0,1)-new Date();if(d<=0){$('cd').textContent='уже летим';return}
 const h=Math.floor(d/36e5),p=x=>String(x).padStart(2,'0');$('cd').textContent=`${h}:${p(Math.floor(d/6e4)%60)}:${p(Math.floor(d/1e3)%60)}`};
 const rv=$('rv'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,NY=()=>new Date(2027,0,1)-new Date();let shown=null,demo=true;
@@ -342,7 +348,7 @@ $('rb').addEventListener('click',()=>{if(!demo&&shown){$('nm').value='';$('fr').
 $('rm').addEventListener('click',()=>{if(shown){$('bn').value=`Борт «${shown.n}»`;own()}rv.close();window.focusBoard?.()});
 setInterval(lock,1000);
 const arrive=()=>{const q=location.hash.match(/^#b=([\w-]{8,2000})$/);if(!q)return;try{const o=unpack(q[1]),z=(k,n)=>String(o[k]??'').slice(0,n);open({n:z('n',28)||'Друг',f:z('f',28),g:z('g',60),l:z('l',48),t:z('t',48),c:T[o.c]&&o.c!='e'?o.c:'b',m:o.m?1:0},false)}catch(e){}};
-addEventListener('hashchange',arrive);ord2();arrive();
+addEventListener('hashchange',arrive);addEventListener('pageshow',()=>{draw();ord2()});ord2();arrive();
 draw();own();tick();
 $('cta').addEventListener('click',()=>{$('f').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})});
 const seen=new Set(),co=new IntersectionObserver(q=>{q.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('cta').classList.toggle('off',seen.size>0)});[$('f'),document.querySelector('.vw'),document.querySelector('.own')].forEach(e=>co.observe(e));
@@ -387,7 +393,7 @@ const star=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false}),m
 const balls=[],bg=new T.SphereGeometry(.05,14,10);
 const ball=(i,c,s=1)=>{const h=.24+1.0*i/27,q=i*2.4,k=.5*(1-(h-.12)/1.35)+.015,m=new T.Mesh(bg,mat(c,{flatShading:false,roughness:.25}));m.position.set(Math.sin(q)*k,h,Math.cos(q)*k);m.scale.setScalar(s);tree.add(m);balls.push(m);return m};
 for(let i=1;i<27;i+=2)ball(i,[0xff6b1a,0xffb3cb,0xffc24d][i%3]);
-const mine=ball(2.61,0xff2e63,1.9);mine.position.set(.12,.62,.42);mine.visible=false;
+const mine=ball(2.61,0xff2e63,1.9);mine.position.set(-.17,.62,.4);mine.visible=false;
 // этапы: каждый открывается для всех
 const ST=[[100,'Гирлянда','загорится гирлянда'],[300,'Подарки','под ёлкой появятся подарки'],[700,'Огни города','в домах 2026 года зажгутся окна'],[1500,'Сияние','начнётся северное сияние'],[3000,'Сани','прилетят сани с оленями'],[5000,'Большой салют','полуночный салют накроет всю планету']];
 const NL=100,lamps=[],LC=['#ffc24d','#ff5c8a','#6fe3ff','#ff8a2b'];let total=0,mySum=0,party=0,top=null,own=false,show=false,flights=[];
@@ -455,7 +461,7 @@ const size=()=>{w=st.clientWidth;h=st.clientHeight;rn.setSize(w,h,false);cam.asp
 const cv=rn.domElement;cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,ry,trx,0];cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];drag[4]=Math.max(drag[4],Math.abs(x)+Math.abs(y));ry=drag[2]+x*.007;trx=Math.max(-.5,Math.min(1.1,drag[3]+y*.005))});
 cv.addEventListener('pointercancel',()=>drag=null);
-const ray=new T.Raycaster();cv.addEventListener('pointerup',e=>{if(drag&&drag[4]<7){const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const x=ray.intersectObjects(hits)[0];if(x&&x.object.userData.star)starInfo();else if(x){const f=x.object.userData.f;$('in1').textContent=f.name;$('in2').textContent=f.me?'Это твой билет. После оплаты самолёт увидят все.':f.name.startsWith('Экипаж')?'Служебный рейс авиакомпании. Рядом ещё много места.':'Пассажир летит в 2027.'}}drag=null});
+const ray=new T.Raycaster();cv.addEventListener('pointerup',e=>{if(drag&&drag[4]<7){const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const x=ray.intersectObjects(hits)[0];if(x&&x.object.userData.star)starInfo();else if(x&&x.object.userData.ball){$('in1').textContent='Шар: '+x.object.userData.ball;$('in2').textContent='Такой же именной шар вешаем от 15 BYN.'}else if(x){const f=x.object.userData.f;$('in1').textContent=f.name;$('in2').textContent=f.me?'Это твой билет. После оплаты самолёт увидят все.':f.name.startsWith('Экипаж')?'Служебный рейс авиакомпании. Рядом ещё много места.':'Пассажир летит в 2027.'}}drag=null});
 const io=new IntersectionObserver(e=>on=e[0].isIntersecting);io.observe(st);
 const A=new T.Vector3(),B=new T.Vector3(),M=new T.Matrix4(),N=new T.Vector3(),cp=new T.Vector3(0,1,10.4),lk=new T.Vector3(0,.72,0);
 const frame=now=>{requestAnimationFrame(frame);if(!on)return;const dt=Math.min(.05,(now-last)/1e3||0);last=now;if(!still)t+=dt;
@@ -473,8 +479,8 @@ const X=Math.max(8,Math.min(w-ew-8,x-ew/2)),Y=yy-30,hit=used.some(u=>X<u[0]+u[2]
 };
 window.setBoard=(n,sum,o)=>{my.name=n;my.el.textContent=n;my.s=1.5+Math.min(1.1,sum/60);my.el.className='tag '+(sum>=50?'fl':'me');mine.visible=sum>=15;mine.scale.setScalar(1.5+Math.min(1.1,sum/50));mySum=sum;own=!!o;hud()};
 const tint=[[0xffffff,0xff6b1a],[0xffe9f0,0xff2e63],[0xfff3d6,0x0f5a43],[0xffb3cb,0x7a4a92],[0xd8f3ff,0x1f7a8c]];
-window.addFlights=d=>{if(!show)total=Math.max(0,+d.total||0);if(d.top&&d.top.n){top={n:String(d.top.n).slice(0,30),s:+d.top.s||0,url:String(d.top.url||'')};se.textContent=top.n}flights=(d.flights||[]).map(x=>String(x.n).slice(0,34));(d.flights||[]).slice(-40).forEach((x,i)=>{const c=tint[i%5],q=+x.s||0;fly(String(x.n).slice(0,34),{b:c[0],w:c[1],lo:i*2.399,ph:(i*.137)%1,sp:.016+.003*(i%4),h:.4+(i%5)*.13,s:Math.min(2.4,1.05+q/45),k:q>=50?'fl':''})});hud();if(view==1)$('in2').textContent=treeText();else if((d.flights||[]).length){$('in1').textContent='В небе '+d.flights.length+' '+plural(d.flights.length,'пассажир','пассажира','пассажиров');$('in2').textContent='Нажми на самолёт, чтобы узнать, кто летит.'}};
-fetch('flights.json').then(q=>q.ok?q.json():0).then(d=>d&&window.addFlights(d)).catch(()=>{});
+window.addFlights=d=>{if(!show)total=Math.max(0,+d.total||0);if(d.top&&d.top.n){top={n:String(d.top.n).slice(0,30),s:+d.top.s||0,url:String(d.top.url||'')};se.textContent=top.n}flights=(d.flights||[]).map(x=>String(x.n).slice(0,34));(d.flights||[]).filter(x=>+x.s>=15).slice(-13).forEach((x,i)=>{const m=ball(i*2+2,[0xff2e63,0x6fc7e8,0xffc24d][i%3],1.45+Math.min(.6,x.s/120)),o=new T.Mesh(new T.SphereGeometry(.085,8,6),new T.MeshBasicMaterial({visible:false}));m.position.multiply(new T.Vector3(1.06,1,1.06));o.scale.setScalar(1/m.scale.x);m.add(o);o.userData.ball=String(x.n).slice(0,34);hits.push(o)});(d.flights||[]).slice(-40).forEach((x,i)=>{const c=tint[i%5],q=+x.s||0;fly(String(x.n).slice(0,34),{b:c[0],w:c[1],lo:i*2.399,ph:(i*.137)%1,sp:.016+.003*(i%4),h:.4+(i%5)*.13,s:Math.min(2.4,1.05+q/45),k:q>=50?'fl':''})});hud();if(view==1)$('in2').textContent=treeText();else if((d.flights||[]).length){$('in1').textContent='В небе '+d.flights.length+' '+plural(d.flights.length,'пассажир','пассажира','пассажиров');$('in2').textContent='Нажми на самолёт, чтобы узнать, кто летит.'}};
+const pull=u=>fetch(u,{cache:'no-store'}).then(q=>q.ok?q.json():Promise.reject());pull('https://olivie.websssites.workers.dev/flights').catch(()=>pull('flights.json')).then(d=>d&&window.addFlights(d)).catch(()=>{});
 window.focusBoard=()=>{$('v2').click();$('map').scrollIntoView({behavior:still?'auto':'smooth'})};
 hud();window.syncBoard&&window.syncBoard();
 const demoShow=()=>{if(location.hash!='#pokaz')return;show=true;total=5000;hud();$('in1').textContent='Режим показа';$('in2').textContent='Так всё выглядит, когда открыты все этапы. Нажимай на них сверху.';$('map').scrollIntoView()};addEventListener('hashchange',demoShow);demoShow();

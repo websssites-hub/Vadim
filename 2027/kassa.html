@@ -4,5 +4,5 @@
 <script>const $=i=>document.getElementById(i);let a='';
 $('b').onclick=()=>{const m=$('i').value.match(/Код:\s*([\w-]{8,2000})/);if(!m){$('o').textContent='Не вижу кода. Нужна вся строка «Код: …» из заказа.';$('c').hidden=true;return}
 a='Билет готов! Ссылка для пассажира: '+location.href.replace(/kassa\.html.*$/,'')+'#b='+m[1]+'\nОтправь её другу. Самолёт скоро появится на карте.';let q={};try{q=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))))}catch(e){}
-$('o').textContent=a;$('z').textContent='Строка для карты, отправь её Claude: '+String(q.n||'Без имени').split(' ')[0]+', '+({b:9,j:15,g:29}[q.c]||0)+' BYN';$('c').hidden=false;$('c').textContent='Скопировать ответ'};
+$('o').textContent=a;$('z').textContent='Чтобы самолёт появился на карте, отправь боту @olivie_avia_bot: /add '+String(q.n||'Гость').split(' ')[0]+' '+({b:9,j:15,g:29}[q.c]||0);$('c').hidden=false;$('c').textContent='Скопировать ответ'};
 $('c').onclick=()=>navigator.clipboard.writeText(a).then(()=>$('c').textContent='Скопировано')</script></body></html>
