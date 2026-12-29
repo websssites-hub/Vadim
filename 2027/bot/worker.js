@@ -56,13 +56,12 @@ const board = async (env, raw, sum, url = '') => {
 const TERMS = `Условия «Оливье Авиа»\n\n1. Это шуточный цифровой сувенир, не проездной документ.\n2. После оплаты сразу приходит ссылка на билет. Имя появляется на карте сайта.\n3. Если ссылка не открылась или пришла с ошибкой, исправим или вернём звёзды.\n4. Звезду на ёлке держит тот, кто заплатил больше всех. Если сумму перебили, оплата не возвращается.\n\nОплачивая, ты соглашаешься с этими условиями.`;
 const HELP = `Вопросы по оплате: ${HUMAN}. Пришли дату платежа и имя пассажира. Поддержка Telegram с этими покупками помочь не сможет.`;
 
-const invoice = async (env, chat, id, o) => {
-  if (o.kind == 'plane') {
-    return api(env, 'sendInvoice', { chat_id: chat, title: 'Именной самолёт', description: `${o.name} полетит на карте 2027 года. Условия: /terms`, payload: id, currency: 'XTR', provider_token: '', prices: [{ label: 'Самолёт', amount: Math.max(1, Math.round(o.sum * PER_BYN)) }] });
-  }
-  const c = CLASS[o.d.c];
-  return api(env, 'sendInvoice', { chat_id: chat, title: `Билет в 2027, ${c[0]}`, description: `Летит ${o.d.n}. Ссылка придёт сразу после оплаты. Условия: /terms`, payload: id, currency: 'XTR', provider_token: '', prices: [{ label: 'Билет', amount: c[2] }] });
+const bill = (id, o) => {
+  const c = o.kind == 'plane' ? null : CLASS[o.d.c];
+  return { title: c ? `Билет в 2027, ${c[0]}` : 'Именной самолёт', description: c ? `Летит ${o.d.n}. Ссылка придёт сразу после оплаты. Условия: /terms` : `${o.name} полетит на карте 2027 года. Условия: /terms`,
+    payload: id, currency: 'XTR', provider_token: '', prices: [{ label: c ? 'Билет' : 'Самолёт', amount: c ? c[2] : Math.max(1, Math.round(o.sum * PER_BYN)) }] };
 };
+const invoice = (env, chat, id, o) => api(env, 'sendInvoice', { chat_id: chat, ...bill(id, o) });
 
 async function message(env, m) {
   const chat = m.chat.id, text = m.text || '', admin = await isAdmin(env, m.from);
@@ -173,7 +172,11 @@ export default {
           photo = (await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setMyProfilePhoto`, { method: 'POST', body: f })).json()).ok; if (photo) await env.KV.put('photo', '1');
         }
       } catch {}
-      return json({ ok: a.ok, bot: me.result?.username, description: a.description, owner: !!(await adminId(env)), about: about.ok, photo });
+      // самопроверка: Telegram должен согласиться выставить такие счета, сами счета никому не уходят
+      const L = 'Ы'.repeat(28), probe = [{ d: { n: L, c: 'b' } }, { d: { n: L, c: 'j' } }, { kind: 'plane', name: L, sum: 1 }, { kind: 'plane', name: L, sum: 588 }], bills = [];
+      for (const o of probe) { const q = await api(env, 'createInvoiceLink', bill('selftest', o)); bills.push(q.ok || q.description); }
+      const wh = (await api(env, 'getWebhookInfo', {})).result;
+      return json({ ok: a.ok, bot: me.result?.username, description: a.description, owner: !!(await adminId(env)), about: about.ok, photo, bills, waiting: wh?.pending_update_count, lastError: wh?.last_error_message });
     }
     return new Response('Оливье Авиа', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   }
