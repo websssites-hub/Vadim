@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Билет в 2027 год</title>
+<meta name="claude:search" content="Шуточная авиакомпания «Оливье Авиа» оформляет именные билеты на рейс из 2026 в 2027 год. Человек вводит имя, пишет, что оставляет в старом году и что берёт с собой, выбирает класс и сразу видит свой посадочный талон. Внутрь билета прячут настоящий подарок: получатель проходит посадку и видит сюрприз. На 3D-планете-мандарине летают именные самолёты, на полюсе стоит ёлка; можно назвать свой самолёт за любую сумму. Генератор новогоднего посадочного талона, открытка, подарок.">
+<meta name="description" content="Подарок, который не надо упаковывать. Друг открывает билет, проходит посадку и видит, что внутри.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Билет в 2027 год">
+<meta property="og:description" content="Пройди посадку и узнай, что внутри.">
+<meta property="og:image" content="https://websssites-hub.github.io/Vadim/2027/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8a2b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* мандарин — главный, хвоя — опора, розовый лёд — акцент; одна палитра в обеих темах */
+:root{color-scheme:light;--m:#ff6b1a;--md:#e04f05;--pine:#0c3a2d;--ice:#ffe9f0;--pink:#ffb3cb;--paper:#fffdfa;--ink:#13241d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--m);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.u{font-family:Unbounded,"Golos Text",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,42px)}
+p{margin:0}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1200px;margin:auto}
+button,.btn{font:700 16px "Golos Text",sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:99px;cursor:pointer;background:var(--pine);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:20px max(5vw,16px) clamp(48px,7vw,90px)}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center;color:var(--pine);font-weight:700}
+.top .u{font-size:18px}
+.t{font-variant-numeric:tabular-nums}
+.hero h1{font-size:clamp(28px,4.3vw,50px);color:var(--pine);margin:clamp(24px,4vw,48px) 0 10px}
+.sky .c1{transform-origin:600px 700px}@keyframes drift{from{transform:translateX(-16px) scaleX(1.05)}to{transform:translateX(16px) scaleX(1.05)}}@keyframes bob{from{translate:0 -7px}to{translate:0 9px}}
+.sky .c1{animation:drift 9s ease-in-out infinite alternate}.sky .pl{animation:bob 3.6s ease-in-out infinite alternate}
+.lead{max-width:46ch;font-size:18px;color:var(--pine);font-weight:500}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:clamp(24px,3vw,38px)}
+form{background:var(--pine);color:#fff;border-radius:22px;padding:22px;display:grid;gap:14px}
+label{font-weight:500;font-size:15px;display:grid;gap:5px}
+input[type=text]{font:500 16px "Golos Text",sans-serif;width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:12px;background:#fff;color:var(--ink)}
+.for{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#ffffff1f;border-radius:99px;padding:5px}.for label{display:block;cursor:pointer}.for input{position:absolute;opacity:0;width:1px;height:1px}.for span{display:grid;place-items:center;min-height:44px;border-radius:99px;font-weight:700}.for input:checked+span{background:var(--pink);color:var(--pine)}.for input:focus-visible+span{outline:3px solid #fff}
+[hidden]{display:none!important}
+form .btn{background:var(--pink);color:var(--pine);text-align:center}
+#ok:empty{display:none}
+.joke summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}.joke summary::-webkit-details-marker{display:none}.joke summary::before{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff24;font-size:20px;line-height:1}.joke[open] summary::before{content:"–"}.joke>div{display:grid;gap:14px;padding-top:6px}
+.cta{position:fixed;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;background:var(--pink);color:var(--pine);box-shadow:0 6px 24px #0005;transition:transform .3s,visibility .3s}.cta.off{transform:translateY(90px);visibility:hidden}@media(min-width:901px){.cta{display:none}}
+form button{background:var(--pink);color:var(--pine)}
+form button.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}
+form :focus-visible{outline-color:var(--pink)}
+/* билет */
+.pass{--c:var(--pine);--ct:#fff;display:grid;grid-template-columns:minmax(0,1fr) 28%;transform:rotate(-2.2deg);filter:drop-shadow(0 22px 0 #b93d0055)}
+.pass>div{background:var(--paper);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pass>div+div{border-left:3px dashed #d9cfc6}
+.pass>div:first-child{mask:radial-gradient(circle 13px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass>.stub{mask:radial-gradient(circle 13px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass{transition:transform .35s ease-out}
+.bar{background:var(--c);color:var(--ct);padding:12px 20px;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
+.pb{padding:18px 20px 20px;display:grid;gap:14px;flex:1;align-content:space-between}
+.pass small{display:block;font-size:13px;color:#6d6259}
+.pass b{display:block;font-weight:700;overflow-wrap:anywhere;line-height:1.25}
+.who b{font:700 clamp(19px,2.5vw,29px)/1.12 Unbounded,sans-serif}
+.route{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;align-items:center;gap:14px;font:700 clamp(28px,4vw,48px)/1 Unbounded,sans-serif;color:var(--pine)}
+.route svg{width:100%;height:36px}
+.row{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px}
+.bag{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.code{height:52px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 9px,#0000 9px 11px,var(--ink) 11px 12px,#0000 12px 17px)}
+.pass[data-c=e]{--c:#cfc6bd;--ct:#2b2520}
+.pass[data-c=b]{--c:var(--pink);--ct:var(--pine)}
+.pass[data-c=j]{--c:#13241d;--ct:var(--pink)}
+.adv{font-size:13px;color:#6d6259}
+@media(max-width:900px){.sky .pl,.sky .sun{display:none}.desk{grid-template-columns:minmax(0,1fr)}.pass{order:-1}}
+@media(max-width:560px){.pass>div:first-child,.pass>.stub{mask:none}.pass{grid-template-columns:minmax(0,1fr);transform:rotate(-1deg)}.pass>div+div{border-left:0;border-top:3px dashed #d9cfc6}.stub .pb{grid-template-columns:1fr 1fr;align-items:end}.row{grid-template-columns:1fr 1fr}.pb{padding:16px}}
+</style>
+<header class="hero">
+<svg class="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a2b"/><stop offset="1" stop-color="#ff5c14"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24d"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h1200v800H0z"/>
+<g class="sun"><circle cx="1010" cy="205" r="128" fill="url(#s)"/><path d="M1005 84c-6-22 10-38 34-44-2 22-12 38-34 44Z" fill="#0c3a2d"/></g>
+<g id="cloud"><path class="c1" fill="#ff9f63" d="M0 560c90-70 190-60 250-10 70-80 200-80 270 0 70-60 170-50 230 10 80-70 190-60 250 0 60-40 140-40 200-10v250H0Z"/>
+<path fill="#ffd0b0" d="M0 680c80-60 180-50 240 0 80-60 190-50 260 10 80-60 180-60 260-10 70-50 170-50 240 0 60-40 130-40 200-10v130H0Z"/></g>
+<g class="pl" transform="translate(880 128) rotate(-9) scale(.85)"><path fill="#ffe9f0" d="M0 34c40-24 190-30 250-22 22 3 34 12 34 20s-16 18-44 20L20 58C2 58-12 44 0 34Z"/><path fill="#ffb3cb" d="M12 54l228-2c-60 14-190 18-228 2Z"/><path fill="#0c3a2d" d="M4 34-22-14h30l38 40ZM120 42 60 104h34l92-62Z"/><path fill="#0a2f25" d="M150 20 118-14h22l52 32Z"/><g fill="#0c3a2d"><circle cx="86" cy="32" r="4.500"/><circle cx="106" cy="31" r="4.500"/><circle cx="126" cy="30" r="4.500"/><circle cx="146" cy="29" r="4.500"/><circle cx="166" cy="28" r="4.500"/><circle cx="186" cy="28" r="4.500"/></g><path fill="#0c3a2d" d="M248 22c12 1 22 4 28 8l-30 1Z"/></g>
+</svg>
+<div class="in">
+<div class="top"><span class="u">Оливье Авиа</span><span>До вылета <span class="t" id="cd">…</span></span></div>
+<h1>Билет в 2027 год</h1>
+<p class="lead">Подарок, который не надо упаковывать. Друг открывает ссылку, проходит посадку и видит, что внутри.</p>
+<div class="desk">
+<form id="f">
+<div class="for"><label for="g0"><input type="radio" name="g" id="g0" value="0"><span>Себе</span></label><label for="g1"><input type="radio" name="g" id="g1" value="1" checked><span>В подарок</span></label></div>
+<label for="nm">Кто летит<input type="text" id="nm" maxlength="28" value="Саша Мандаринов"></label>
+<label for="fr" id="frl">От кого подарок<input type="text" id="fr" maxlength="28" value="Лёша"></label>
+<label for="gi">Что внутри<input type="text" id="gi" maxlength="60" value="Выходные в горах, 16 января" list="gl"></label>
+<datalist id="gl"><option>Ужин вдвоём, место выбираешь ты<option>Поездка к морю<option>Билеты на концерт<option>День без единого вопроса<option>Деньги, но красиво</datalist>
+<div class="for" id="wh"><label for="w0"><input type="radio" name="w" id="w0" value="0" checked><span>Открыть сразу</span></label><label for="w1"><input type="radio" name="w" id="w1" value="1"><span>Ровно в полночь</span></label></div>
+<details class="joke"><summary>Добавить шутку</summary><div>
+<label for="lv">Что оставляем в 2026<input type="text" id="lv" maxlength="48" value="дедлайны и «давай потом»"></label>
+<label for="tk">Что берём с собой<input type="text" id="tk" maxlength="48" value="друзей, кота и полчаса сна"></label>
+<button type="button" id="rnd" class="ghost">Придумать за меня</button></div></details>
+<button type="button" id="eye" class="ghost">Посмотреть, что увидит друг</button>
+<a class="btn" id="ord" target="_blank" rel="noopener" href="https://t.me/Vadia328">Заказать</a>
+<button type="button" id="png" hidden>Скачать билет</button>
+<p id="ok" role="status" style="font-size:15px"></p>
+</form>
+<div class="pass" id="ps" data-c="b">
+<div><div class="bar"><span>Оливье Авиа</span><span id="cl">Бизнес</span></div>
+<div class="pb"><div class="who"><small>Пассажир</small><b id="pn"></b></div>
+<div class="route"><span>2026</span><svg viewBox="0 0 200 36" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M4 26C60 6 140 6 196 26" fill="none" stroke="#ff6b1a" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><path fill="#ff6b1a" d="M86 8l28 3-6 5 4 14-6-1-8-10-9 1-3 5-4-1 1-7-6-5 4-1 6 3 8 0Z"/></svg><span>2027</span></div>
+<div class="row"><div><small>Вылет</small><b>31 декабря</b></div><div><small>Посадка до</small><b>23:59</b></div><div><small>Выход</small><b>из зоны комфорта</b></div><div><small>Место</small><b id="st"></b></div></div>
+<div class="bag"><div><small>Остаётся в 2026</small><b id="pl"></b></div><div><small>Ручная кладь</small><b id="pt"></b></div></div>
+<p class="adv" id="ad"></p></div></div>
+<div class="stub"><div class="bar"><span>Рейс 2027</span></div>
+<div class="pb"><div><small>Пассажир</small><b id="p2"></b></div><div><small>Место</small><b id="s2" class="u" style="font-size:28px"></b></div><div><small id="mt">На борту</small><b id="ml"></b></div><div class="code"></div></div></div>
+</div>
+</div></div>
+</header>
+
+<style>
+.world{background:radial-gradient(120% 70% at 50% 72%,#5b2350 0,#2a1030 55%,#1a0a22 100%);color:#fff;padding:clamp(28px,4vw,56px) 0 0;position:relative}
+.world .hd{padding:0 max(5vw,16px)}
+.world .hd p{margin-top:10px;max-width:60ch;font-size:18px}
+.stage{position:relative;height:min(78vh,720px);min-height:480px;margin-top:12px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap;background:#fffdfa;color:var(--ink);will-change:transform}
+.tag.me{background:var(--pink);color:var(--pine);font-size:15px}
+.tag.fl{background:var(--m);color:#1d0d06;font-size:15px}
+.tag.st{background:#ffc24d;color:#13241d;font-size:15px}
+.vw{position:absolute;left:max(5vw,16px);bottom:20px;display:flex;flex-wrap:wrap;gap:10px;right:16px}
+.vw button{background:#553360;color:#fff}.vw button[aria-pressed=true]{background:var(--pink);color:var(--pine)}
+.world :focus-visible{outline-color:var(--pink)}
+.info{position:absolute;right:max(5vw,16px);top:12px;max-width:270px;background:#fffdfa;color:var(--ink);border-radius:16px;padding:14px 16px;font-size:15px}
+.info b{display:block;font:700 17px/1.2 Unbounded,sans-serif;margin-bottom:4px}
+@media(max-width:700px){.info{left:16px;right:16px;max-width:none}.stage{height:580px}.vw{gap:6px}.vw button{font-size:15px;padding:10px 13px}}
+.goal{padding:22px max(5vw,16px) 0}
+.goal b{font:700 clamp(19px,2.6vw,28px)/1.2 Unbounded,sans-serif;display:block}
+.goal p{margin-top:6px;color:#f3d9e6}
+.gb{height:16px;border-radius:99px;background:#ffffff1f;margin:14px 0;overflow:hidden;display:flex}
+.gb i{display:block;height:100%;width:0;transition:width .7s}.gb i:first-child{background:#ffc24d}.gb i+i{background:repeating-linear-gradient(115deg,var(--pink) 0 8px,#e98aa9 8px 16px)}
+.goal ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.goal li{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;background:#ffffff12;color:#d9bccb;font-size:15px;font-weight:500;line-height:1.2}
+.goal li svg{width:18px;height:18px;flex:none}
+.goal li.now{background:var(--pink);color:var(--pine);font-weight:700}.goal li.ok{background:#ffc24d;color:#13241d;font-weight:700}
+@media(max-width:900px){.goal ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.goal ol{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.goal li{padding:0;justify-content:center}.goal li span{position:absolute;opacity:0;width:1px;overflow:hidden}.goal li svg{width:20px;height:20px}}
+.names{position:absolute;inset:0;pointer-events:none}.names span{position:absolute;font:700 clamp(15px,2vw,24px) Unbounded,sans-serif;color:#ffe3a3;text-shadow:0 0 18px #ff9a1f;animation:rise 6s ease-out infinite both}
+@keyframes rise{0%{opacity:0;transform:translateY(40px) scale(.7)}25%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-24px)}}
+</style>
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--m);color:var(--pine);overflow:hidden}
+dialog::backdrop{background:var(--m)}
+.rv{min-height:100%;display:grid;place-content:center;justify-items:center;gap:22px;padding:64px 16px 40px;text-align:center}
+.rv h2{font-size:clamp(26px,5vw,48px);max-width:20ch}
+.gate{position:relative;width:min(560px,90vw);height:220px}
+.gift,.half{position:absolute;inset:0;border-radius:22px;background:var(--paper)}
+.gift{display:grid;place-content:center;gap:8px;padding:20px 26px;background:var(--pine);color:#fff}
+.gift b{font:700 clamp(22px,4.6vw,34px)/1.15 Unbounded,sans-serif;color:var(--pink);overflow-wrap:anywhere}
+.half{width:50%;overflow:hidden;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.half+.half{left:50%}
+.half>div{position:absolute;inset:0;width:200%;display:grid;place-content:center;justify-items:center;gap:6px;border-top:44px solid var(--pink);border-radius:22px}
+.half+.half>div{left:-100%}
+.half u{text-decoration:none;font:700 clamp(30px,7vw,52px)/1 Unbounded,sans-serif}
+.go .half{transform:translate(-112vw,18px) rotate(-8deg)}.go .half+.half{transform:translate(112vw,-18px) rotate(8deg)}
+.fly{position:absolute;left:-340px;top:9%;width:300px;transition:transform 2.6s cubic-bezier(.4,0,.6,1)}
+.go .fly{transform:translate(calc(100vw + 700px),-90px)}
+#rx{position:absolute;right:16px;top:14px;background:none;color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine)}
+.go #rg{display:none}
+.half>div::after{content:"";position:absolute;left:50%;top:-44px;bottom:0;border-left:3px dashed #d9cfc6}
+.half em{font-style:normal;position:absolute;top:-34px;left:22px;font-weight:700;font-size:15px}.half em+em{left:auto;right:22px}
+.half u{position:relative;z-index:1;background:var(--paper);padding:0 .15em}.half span{position:relative;z-index:1;background:var(--paper);padding:0 8px;font-weight:700}
+.gate::before{content:"";position:absolute;inset:-110px -90px;background:radial-gradient(closest-side,#ffe9a8,#ffc24d00);opacity:0;z-index:-1;pointer-events:none;transition:opacity 1s .4s}.go .gate::before{opacity:1}
+.gate{isolation:isolate}.rv h2,.nx,#rw,#rg{position:relative;z-index:1}
+.go .gift{animation:pop .7s .25s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(.86)}to{transform:none}}
+#rw{font:700 clamp(18px,3.4vw,26px)/1.3 Unbounded,sans-serif}
+.nx{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.nx button+button{background:var(--paper);color:var(--pine)}.nx p{flex-basis:100%;min-height:24px}
+.rv{position:relative}.dc{position:absolute;inset:0;width:100%;height:100%}
+#cf{position:absolute;inset:0;pointer-events:none;overflow:hidden}#cf i{position:absolute;top:-24px;width:12px;height:20px;border-radius:3px;animation:fall 3s linear both}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(720deg)}}
+#rx{z-index:2}
+</style>
+<dialog id="rv" aria-labelledby="rh"><svg class="dc" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#cloud"/></svg><button type="button" id="rx">Закрыть</button>
+<svg class="fly" viewBox="-30 -20 330 130" aria-hidden="true"><path fill="#ffe9f0" d="M0 34c40-24 190-30 250-22 22 3 34 12 34 20s-16 18-44 20L20 58C2 58-12 44 0 34Z"/><path fill="#0c3a2d" d="M4 34-22-14h30l38 40ZM120 42 60 104h34l92-62ZM150 20 118-14h22l52 32Z"/></svg>
+<div class="rv"><h2 id="rh"></h2><div class="gate"><div class="gift"><span id="rl"></span><b id="rt"></b></div><div class="half"><div aria-hidden="true"><em>Оливье Авиа</em><em>Бизнес</em><u>2026 → 2027</u><span class="rp"></span></div></div><div class="half"><div aria-hidden="true"><em>Оливье Авиа</em><em>Бизнес</em><u>2026 → 2027</u><span class="rp"></span></div></div></div><p id="rw" class="t" role="status" hidden></p><button type="button" id="rg">Пройти посадку</button><div class="nx" id="rn" hidden><button type="button" id="rm">Мой самолёт на карте</button><button type="button" id="rb">Подарить билет другу</button><button type="button" id="rs">Сохранить билет</button><p id="rk" role="status"></p></div></div><div id="cf" aria-hidden="true"></div></dialog>
+<section class="world" id="map"><div class="hd"><div class="in"><h2>Карта рейсов</h2><p>Каждый билет поднимает самолёт с именем и украшает планету для всех. Салют в полночь будет в любом случае. Каким он будет, решаете вы.</p></div></div>
+<div class="goal"><div class="in"><b id="hN">Ещё 100 BYN, и загорится гирлянда</b><p id="hS">Одна лампа стоит 1 BYN.</p><div class="gb" aria-hidden="true"><i id="hA"></i><i id="hB"></i></div><ol id="hL"></ol></div></div>
+<div class="stage" id="stage"><div class="tags" id="tags" aria-hidden="true"></div>
+<div class="names" id="nms" aria-hidden="true"></div>
+<div class="info" role="status"><b id="in1">Экипаж уже в воздухе</b><span id="in2">Пять служебных самолётов ждут первых пассажиров.</span></div>
+<div class="vw"><button type="button" id="v0" aria-pressed="true">Все рейсы</button><button type="button" id="v1" aria-pressed="false">К ёлке</button><button type="button" id="v2" aria-pressed="false">Мой самолёт</button></div></div></section>
+
+<style>
+.how{background:var(--ice)}
+.how ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.how li{display:grid;gap:10px;align-content:start}
+.how svg{width:100%;height:auto;display:block;border-radius:18px}
+.how b{font:700 20px/1.2 Unbounded,sans-serif;color:var(--pine)}
+@media(max-width:760px){.how ol{grid-template-columns:minmax(0,1fr)}.how svg{max-height:190px}}
+</style>
+<section class="band how"><div class="in"><h2>Как это работает</h2><ol>
+<li><svg viewBox="0 0 360 200" aria-hidden="true"><path fill="#0c3a2d" d="M0 0h360v200H0z"/><rect x="60" y="34" width="240" height="38" rx="10" fill="#fffdfa"/><rect x="60" y="84" width="240" height="38" rx="10" fill="#fffdfa"/><rect x="60" y="138" width="150" height="38" rx="19" fill="#ffb3cb"/><path d="M78 53h96M78 103h140" stroke="#13241d" stroke-width="6" stroke-linecap="round"/><path fill="#ff6b1a" d="M196 146l8 40 11-12 14 16 9-8-13-16 15-5Z"/></svg><b>Заполни билет</b><span>Кто летит, от кого и что внутри. Кнопка откроет Telegram с готовым заказом.</span></li>
+<li><svg viewBox="0 0 360 200" aria-hidden="true"><path fill="#ff6b1a" d="M0 0h360v200H0z"/><rect x="122" y="14" width="116" height="200" rx="18" fill="#13241d"/><rect x="130" y="24" width="100" height="190" rx="11" fill="#fffdfa"/><path fill="#ffb3cb" d="M140 44h66a10 10 0 0 1 10 10v24h-76Z"/><rect x="140" y="92" width="80" height="50" rx="9" fill="#0c3a2d"/><path d="M152 110h44M152 124h28" stroke="#ffb3cb" stroke-width="5" stroke-linecap="round"/><circle cx="262" cy="64" r="26" fill="#0c3a2d"/><path d="m250 64 9 9 16-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Получи ссылку</b><span>После оплаты переводом пришлём ссылку и картинку. Отправь другу в любой чат.</span></li>
+<li><svg viewBox="0 0 360 200" aria-hidden="true"><path fill="#ffb3cb" d="M0 0h360v200H0z"/><rect x="92" y="58" width="176" height="86" rx="12" fill="#0c3a2d"/><path d="M130 92h100M150 112h60" stroke="#ffb3cb" stroke-width="7" stroke-linecap="round"/><g transform="rotate(-14 60 100)"><path fill="#fffdfa" d="M16 56h84l-7 12 7 12-7 12 7 12-7 12 7 12-7 14H16Z"/><path fill="#ff6b1a" d="M16 56h84l-7 12 3 6H16Z"/></g><g transform="rotate(14 300 100)"><path fill="#fffdfa" d="M344 56h-84l7 12-7 12 7 12-7 12 7 12-7 12 7 14h77Z"/><path fill="#ff6b1a" d="M344 56h-84l7 12-3 6h80Z"/></g></svg><b>Друг проходит посадку</b><span>Билет разрывается, внутри подарок. А над планетой появляется самолёт с его именем.</span></li>
+</ol></div></section>
+
+<style>
+.cls{background:var(--paper)}
+.cl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-top:3px solid var(--pine)}
+.cl label{padding:20px 18px 24px;cursor:pointer;align-content:start;gap:8px;border-right:1px solid #e3d9d0;font-weight:400;font-size:16px}
+.cl label:last-child{border:0}
+.cl input{accent-color:var(--md);width:22px;height:22px;margin:0}
+.cl .u{font-size:20px}.cl .pr{font:700 34px/1.1 Unbounded,sans-serif;color:var(--md)}
+.cl label:has(:checked){background:var(--ice)}
+@media(max-width:900px){.cl{grid-template-columns:1fr 1fr}.cl label{border-bottom:1px solid #e3d9d0}}
+@media(max-width:520px){.cl{grid-template-columns:minmax(0,1fr)}.cl label{border-right:0}}
+</style>
+<section class="band cls"><div class="in"><h2>Выбери класс</h2>
+<div class="cl" id="tar"></div></div></section>
+
+<style>
+.tip{background:var(--pine);color:#fff}
+.tip .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.tip p{margin-top:12px;max-width:42ch}
+.own{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.own input{font:700 20px "Golos Text",sans-serif;width:100%;min-height:54px;padding:10px 16px;border:0;border-radius:12px;background:#fff;color:var(--ink)}
+.own ol{grid-column:1/-1;list-style:none;margin:0;padding:0}
+.own li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:14px 12px;border-bottom:1px solid #ffffff38;font-size:17px}
+.own li b{font:700 18px Unbounded,sans-serif;color:var(--pink)}
+.own li.on{background:var(--pink);color:var(--pine);border-radius:12px}.own li.on b{color:var(--pine)}
+.two{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}.own .btn{background:var(--m);color:#1d0d06}.own button{background:none;box-shadow:inset 0 0 0 2px #ffffff80}
+@media(max-width:560px){.own{grid-template-columns:minmax(0,1fr)}.own li{grid-template-columns:96px minmax(0,1fr)}}
+.tip :focus-visible{outline-color:var(--pink)}
+@media(max-width:800px){.tip .in{grid-template-columns:minmax(0,1fr)}}
+.corp{background:var(--pink);color:var(--pine)}
+.corp .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.corp p{margin-top:10px;max-width:56ch;font-size:18px}
+footer{background:var(--m);color:var(--pine);padding:26px max(5vw,16px);font-weight:500;font-size:15px}
+</style>
+<section class="band tip"><div class="in"><div><h2>Назови самолёт как хочешь</h2><p>Сумму выбираешь сам: чем щедрее, тем больше самолёт. Всё идёт в общий счёт и открывает новое на карте.</p></div>
+<div class="own"><label for="bn">Имя самолёта<input type="text" id="bn" maxlength="26" value="Борт «Саша Мандаринов»"></label>
+<label for="sm">Сколько не жалко, BYN<input type="number" id="sm" inputmode="numeric" min="1" max="5000" value="20"></label>
+<ol id="lv3"></ol><div class="two"><a class="btn" id="ord2" target="_blank" rel="noopener" href="https://t.me/Vadia328">Поднять борт</a><button type="button" id="see">Посмотреть на карте</button></div></div></div></section>
+<section class="band corp"><div class="in"><div><h2>Чартер для команды</h2><p>Билеты с логотипом и шуткой про каждого, до 20 человек. Готово в день заказа, удобно кинуть в рабочий чат.</p></div><div style="display:grid;gap:14px"><p class="u" style="font-size:clamp(34px,5vw,54px);margin:0">90 BYN</p><a class="btn" target="_blank" rel="noopener" href="https://t.me/Vadia328?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%87%D0%B0%D1%80%D1%82%D0%B5%D1%80%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%20%D0%9D%D0%B0%D1%81%20">Заказать чартер</a></div></div></section>
+<style>
+.faq{background:var(--paper)}
+.faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(20px,5vw,72px)}
+.faq details{border-top:1px solid #dccfc4}.faq details:last-child{border-bottom:1px solid #dccfc4}
+.faq summary{font-weight:700;font-size:18px;padding:16px 0;cursor:pointer}
+.faq p{padding:0 0 18px;max-width:62ch}
+@media(max-width:760px){.faq .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq"><div class="in"><h2>Перед вылетом</h2><div>
+<details open><summary>А настоящий подарок где?</summary><p>Его даришь ты: поездку, ужин, деньги или обещание. Билет красиво об этом сообщает.</p></details>
+<details><summary>Как оплатить?</summary><p>Переводом на белорусскую карту. Реквизиты пришлём в Telegram после заказа.</p></details>
+<details><summary>Что значит «ровно в полночь»?</summary><p>Ссылку можно отправить заранее. До 00:00 1 января друг видит обратный отсчёт, потом открывается посадка.</p></details>
+<details><summary>Кто увидит имя на карте?</summary><p>Все, кто откроет сайт. Пишем только имя или ник, без фамилии. Можно попросить не добавлять самолёт. Подарок на карте не показываем.</p></details>
+<details><summary>Салют точно будет?</summary><p>Да, в полночь 31 декабря его увидит каждый, кто откроет карту. С каждым открытым этапом залпов больше, а на 5000 BYN салют накроет всю планету, и в небе появятся имена пассажиров.</p></details>
+<details><summary>Что получает самый щедрый?</summary><p>Звезду на верхушке ёлки. На ней твоё имя, а по нажатию открывается ссылка: Instagram, канал или сайт. Если до полуночи 31 декабря кто-то заплатит хотя бы на 5 BYN больше, звезда перейдёт к нему, а у тебя останется самолёт. После полуночи хозяин звезды уже не меняется. Деньги при этом не возвращаются.</p></details>
+</div></div></section>
+<button type="button" class="cta off" id="cta">Собрать билет, 9 BYN</button>
+<footer>Шуточный сувенир: на настоящий самолёт с таким билетом не пустят. Заказы и вопросы: <a href="https://t.me/Vadia328" style="color:inherit;font-weight:700">@Vadia328</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const T={
+e:['Эконом','0','Только картинка с нашей рекламой, без сюрприза. Сзади ребёнок пинает кресло.','салат, вчерашний','Реклама: свой билет можно взять на сайте Оливье Авиа'],
+b:['Бизнес','9','Ссылка с сюрпризом внутри, билет без рекламы и свой самолёт на карте.','мандарины без ограничений',''],
+j:['Первый','15','Всё из Бизнеса, большой самолёт и именной шар на ёлке 2027.','шампанское и тишина','К билету: именной шар на ёлке 2027'],
+g:['Вся компания','29','До 10 билетов с шуткой про каждого и общий борт на карте.','оливье на всех','Групповой рейс, пересаживаться можно']};
+const R=[['дедлайны и «давай потом»','друзей, кота и полчаса сна'],['бывших и их сторис','новый плейлист'],['абонемент в зал (б/у 1 раз)','абонемент в зал (новый)'],['37 открытых вкладок','одну, но важную'],['тревогу в 3 часа ночи','сон до обеда'],['фразу «с понедельника»','сам понедельник'],['созвоны, которые могли быть письмом','отпуск']];
+const S=['1А, у окна','7Б, у холодильника','20В, возле ёлки','27А, рядом с мечтой'];
+let k=0;
+$('tar').innerHTML=Object.entries(T).map(([c,t])=>`<label for="c-${c}"><input type="radio" name="c" id="c-${c}" value="${c}" ${c=='b'?'checked':''}><span class="u">${t[0]}</span><span class="pr">${t[1]=='0'?'Даром':t[1]+' BYN'}</span><span>${t[2]}</span></label>`).join('');
+const L=[[1,'от 1','самолёт с именем на карте и лампа в гирлянде'],[15,'от 15','самолёт больше и именной шар на ёлке'],[50,'от 50','флагман: на сутки самый большой самолёт карты'],[0,'больше всех','звезда на ёлке с твоим именем и ссылкой на твою страницу']];
+$('lv3').innerHTML=L.map(l=>`<li><b>${l[1]}</b><span>${l[2]}</span></li>`).join('');
+const own=()=>{const n=Math.max(0,+$('sm').value||0);let j=-1;L.forEach((l,i)=>{if(l[0]&&n>=l[0])j=i});[...$('lv3').children].forEach((e,i)=>e.classList.toggle('on',i==j));window.setBoard?.($('bn').value.trim()||'Борт без имени',tipOn?n:+T[cur()][1],tipOn)};let tipOn=false;
+window.syncBoard=own;$('bn').addEventListener('input',own);$('sm').addEventListener('input',()=>{tipOn=true;own()});$('see').addEventListener('click',()=>{tipOn=true;own();window.focusBoard?.()});
+const WHO='Vadia328',tg=m=>`https://t.me/${WHO}?text=${encodeURIComponent(m)}`;
+const pack=o=>{let b='';new TextEncoder().encode(JSON.stringify(o)).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unpack=q=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));
+const copy=(m,ok)=>navigator.clipboard?.writeText(m).then(()=>$('ok').textContent=ok,()=>{});
+const cur=()=>document.querySelector('[name=c]:checked').value;
+const gfOn=()=>$('g1').checked&&$('gi').value.trim();
+const draw=()=>{const c=cur(),t=T[c],n=$('nm').value.trim()||'Имя пассажира';
+$('ps').dataset.c=c;$('cl').textContent=t[0];$('pn').textContent=$('p2').textContent=n;
+$('pl').textContent=$('lv').value.trim()||'всё лишнее';$('pt').textContent=$('tk').value.trim()||'всё хорошее';
+const s=c=='e'?'38Е, у туалета':S[[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%S.length];
+$('st').textContent=s;$('s2').textContent=s.split(',')[0];const su=c!='e'&&gfOn();$('mt').textContent=su?'Подарок внутри':'На борту';$('ml').textContent=su?'откроется после посадки':t[3];const gf=$('g1').checked;$('frl').hidden=$('gi').parentNode.hidden=!gf;$('ad').textContent=[gf&&$('fr').value.trim()?'Подарок. Дарит '+$('fr').value.trim():'',t[4]].filter(Boolean).join('. ');$('ok').textContent='';
+$('wh').hidden=!gf||c=='e';$('eye').hidden=c=='e';$('ord').hidden=c=='e';$('png').hidden=c!='e';$('ord').textContent=`Заказать за ${t[1]} BYN`;$('ord').href=tg(msg())};
+const data=()=>({n:$('nm').value.trim()||'Друг',f:$('g1').checked?$('fr').value.trim():'',g:gfOn()||'',l:$('lv').value.trim(),t:$('tk').value.trim(),m:$('w1').checked&&$('g1').checked?1:0,c:cur()});
+const msg=()=>{const d=data();return `Привет! Хочу билет в 2027.\nКласс: ${T[d.c][0]}, ${T[d.c][1]} BYN\nЛетит: ${d.n}${d.f?'\nДарит: '+d.f:''}${d.g?'\nПодарок: '+d.g:''}${d.m?'\nОткрыть: ровно в полночь':''}\nКод: ${pack(d)}`};
+$('f').addEventListener('input',draw);$('nm').addEventListener('input',()=>{$('bn').value=`Борт «${$('nm').value.trim()||'Без имени'}»`;own()});$('tar').addEventListener('change',()=>{tipOn=false;draw();own()});
+$('rnd').addEventListener('click',()=>{k=(k+1)%R.length;for(const[i,v]of[['lv',R[k][0]],['tk',R[k][1]]]){$(i).value=v;$(i).dispatchEvent(new Event('input',{bubbles:true}))}});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('ord').addEventListener('click',()=>copy(msg(),'Заказ уже в Telegram, осталось отправить. Если он пустой, вставь текст: мы его скопировали.'));
+// картинка билета
+const wrap=(x,q,X,Y,W,lh,max)=>{let l='',n=0;for(const w of String(q).split(' ')){if(l&&x.measureText(l+' '+w).width>W){x.fillText(l,X,Y+n++*lh);l=w;if(n>=max)return}else l=l?l+' '+w:w}x.fillText(l,X,Y+n*lh)};
+const seat=(n,c)=>c=='e'?'38Е, у туалета':S[[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%S.length];
+const picture=async d=>{const F='Unbounded, sans-serif',G='"Golos Text", sans-serif';await Promise.allSettled([document.fonts.load('700 60px Unbounded','2027Билет'),document.fonts.load('700 30px "Golos Text"','Билет'),document.fonts.load('400 24px "Golos Text"','Билет')]);
+const pl=seat(d.n,d.c),c=document.createElement('canvas');c.width=1600;c.height=1000;const x=c.getContext('2d'),q=x.createLinearGradient(0,0,0,1000);q.addColorStop(0,'#ff8a2b');q.addColorStop(1,'#ff5c14');x.fillStyle=q;x.fillRect(0,0,1600,1000);
+x.fillStyle='#ffc24d';x.beginPath();x.arc(1330,150,210,0,7);x.fill();
+const box=(X,W,h)=>{x.fillStyle='#fffdfa';x.beginPath();x.roundRect(X,170,W,620,34);x.fill();x.fillStyle=h;x.beginPath();x.roundRect(X,170,W,80,[34,34,0,0]);x.fill()};
+const free=d.c=='e',H=free?'#cfc6bd':d.c=='j'?'#13241d':'#ffb3cb',HT=d.c=='j'?'#ffb3cb':'#0c3a2d';box(90,1010,H);box(1106,404,H);
+const say=(a,b,X,Y,W,m=2)=>{x.fillStyle='#6d6259';x.font=`400 23px ${G}`;x.fillText(a,X,Y);x.fillStyle='#13241d';x.font=`700 29px ${G}`;wrap(x,b,X,Y+38,W,35,m)};
+x.fillStyle=HT;x.font=`700 28px ${G}`;x.fillText('Оливье Авиа',130,220);x.textAlign='right';x.fillText(T[d.c][0],1062,220);x.textAlign='left';x.fillText('Рейс 2027',1144,220);
+x.fillStyle='#6d6259';x.font=`400 23px ${G}`;x.fillText('Пассажир',130,302);x.fillStyle='#13241d';let z=46;do{x.font=`700 ${z}px ${F}`;z-=2}while(x.measureText(d.n).width>930&&z>18);x.fillText(d.n,130,354);
+x.fillStyle='#0c3a2d';x.font=`700 88px ${F}`;x.fillText('2026',130,468);x.textAlign='right';x.fillText('2027',1062,468);x.textAlign='left';x.strokeStyle='#ff6b1a';x.lineWidth=8;x.lineCap='round';x.setLineDash([2,22]);x.beginPath();x.moveTo(480,455);x.quadraticCurveTo(596,395,712,455);x.stroke();x.setLineDash([]);
+say('Вылет','31 декабря',130,528,210);say('Посадка до','23:59',350,528,180);say('Выход','из зоны комфорта',540,528,260);say('Место',pl,815,528,250);
+say('Остаётся в 2026',d.l||'всё лишнее',130,658,430);say('Ручная кладь',d.t||'всё хорошее',600,658,460);
+say('Пассажир',d.n,1144,302,330);x.fillStyle='#6d6259';x.font=`400 23px ${G}`;x.fillText('Место',1144,420);x.fillStyle='#13241d';x.font=`700 52px ${F}`;x.fillText(pl.split(',')[0],1144,478);say('На борту',T[d.c][3],1144,528,330);
+x.fillStyle='#13241d';for(let i=0,X=1144;X<1470;i++){const w=[4,8,3,6][i*7%4];x.fillRect(X,670,w,84);X+=w+[5,4,8][i%3]}
+x.fillStyle='#0c3a2d';x.font=`700 40px ${F}`;x.fillText('Билет в 2027 год',90,890);x.font=`500 27px ${G}`;x.fillText(free?'Реклама. Свой билет можно взять у Оливье Авиа: '+(/github|localhost/.test(location.host)?location.host+location.pathname.replace(/index.html$/,''):'t.me/'+WHO):(d.f?'Дарит '+d.f:'Счастливого полёта'),90,936);
+return new Promise(q=>c.toBlob(q,'image/png'))};
+let dl=null;const ready=window.claude?.use?window.claude.use('downloads').then(x=>dl=x,()=>{}):0;
+const save=async(d,out)=>{out.textContent='Печатаем билет…';try{const b=await picture(d),name='bilet-v-2027.png';if(window.claude?.use){if(!dl)await Promise.race([ready,new Promise(q=>setTimeout(q,4000))]);if(!dl){out.textContent='На опубликованном сайте билет скачается картинкой. Здесь просмотр этого не разрешает.';return}await dl.save({filename:name,data:b})}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}out.textContent='Готово. Кидай в чат, пусть завидуют.'}catch(e){out.textContent='Не сохранилось. Попробуй ещё раз.'}};
+$('png').addEventListener('click',()=>save(data(),$('ok')));
+const ord2=()=>{$('ord2').href=tg(`Привет! Хочу назвать самолёт.\nИмя: ${$('bn').value.trim()||'Без имени'}\nСумма: ${Math.max(1,+$('sm').value||1)} BYN\nМоя ссылка для звезды, если заплачу больше всех: `)};
+$('bn').addEventListener('input',ord2);$('sm').addEventListener('input',ord2);$('nm').addEventListener('input',ord2);
+const tick=()=>{const d=new Date(2027,0,1)-new Date();if(d<=0){$('cd').textContent='уже летим';return}
+const h=Math.floor(d/36e5),p=x=>String(x).padStart(2,'0');$('cd').textContent=`${h}:${p(Math.floor(d/6e4)%60)}:${p(Math.floor(d/1e3)%60)}`};
+const rv=$('rv'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,NY=()=>new Date(2027,0,1)-new Date();let shown=null,demo=true;
+const left=()=>{const m=Math.max(0,NY()),p=x=>String(x).padStart(2,'0');return `${Math.floor(m/36e5)}:${p(Math.floor(m/6e4)%60)}:${p(Math.floor(m/1e3)%60)}`};
+const lock=()=>{if(!shown||rv.classList.contains('go'))return;const L=shown.m&&NY()>0;$('rw').hidden=!L;$('rg').hidden=L&&!demo;$('rg').textContent=L?'Открыть сейчас (только в примере)':'Пройти посадку';if(L)$('rw').textContent=`Посадка начнётся через ${left()}`};
+const open=(d,ex)=>{shown=d;demo=ex;rv.classList.remove('go');$('cf').innerHTML='';$('rn').hidden=true;$('rx').hidden=!ex;
+$('rh').textContent=d.g&&d.f?`${d.n}, ${d.f} дарит тебе билет в 2027`:`${d.n}, твой билет в 2027 готов`;$('rl').textContent=d.g?'Твой подарок':'С собой берём';$('rt').textContent=d.g||d.t||'всё хорошее';document.querySelectorAll('.rp').forEach(e=>e.textContent=d.n);$('rk').textContent='';lock();if(!rv.open)rv.showModal()};
+$('eye').addEventListener('click',()=>open(data(),true));
+const chime=()=>{try{const a=new(window.AudioContext||window.webkitAudioContext)(),z=a.currentTime;[[659.3,0],[523.3,.42],[784,.95]].forEach(([f,t])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,z+t);g.gain.linearRampToValueAtTime(.16,z+t+.02);g.gain.exponentialRampToValueAtTime(.0008,z+t+1.3);o.connect(g).connect(a.destination);o.start(z+t);o.stop(z+t+1.4)});setTimeout(()=>a.close(),3000)}catch(e){}};
+$('rs').addEventListener('click',()=>save(shown,$('rk')));
+$('rg').addEventListener('click',()=>{chime();rv.classList.add('go');$('rw').hidden=true;$('rn').hidden=false;if(!still)$('cf').innerHTML=Array.from({length:44},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffb3cb','#ffc24d','#0c3a2d','#fffdfa'][i%4]};animation-delay:${(i%11)*.12}s;animation-duration:${2.4+(i%5)*.35}s"></i>`).join('')});
+$('rx').addEventListener('click',()=>rv.close());
+$('rb').addEventListener('click',()=>{if(!demo&&shown){$('nm').value='';$('fr').value=shown.n;$('gi').value='';draw()}rv.close();scrollTo({top:0});$('nm').focus({preventScroll:true})});
+$('rm').addEventListener('click',()=>{if(shown){$('bn').value=`Борт «${shown.n}»`;own()}rv.close();window.focusBoard?.()});
+setInterval(lock,1000);
+const arrive=()=>{const q=location.hash.match(/^#b=([\w-]{8,2000})$/);if(!q)return;try{const o=unpack(q[1]),z=(k,n)=>String(o[k]??'').slice(0,n);open({n:z('n',28)||'Друг',f:z('f',28),g:z('g',60),l:z('l',48),t:z('t',48),c:T[o.c]&&o.c!='e'?o.c:'b',m:o.m?1:0},false)}catch(e){}};
+addEventListener('hashchange',arrive);ord2();arrive();
+draw();own();tick();
+$('cta').addEventListener('click',()=>{$('f').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})});
+const seen=new Set(),co=new IntersectionObserver(q=>{q.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('cta').classList.toggle('off',seen.size>0)});[$('f'),document.querySelector('.vw'),document.querySelector('.own')].forEach(e=>co.observe(e));
+if(!still&&matchMedia('(hover:hover)').matches)document.querySelector('.hero').addEventListener('pointermove',e=>{const q=$('ps').getBoundingClientRect();$('ps').style.transform=`perspective(1100px) rotateY(${((e.clientX-q.left)/q.width-.5)*7}deg) rotateX(${(.5-(e.clientY-q.top)/q.height)*6}deg) rotate(-2.2deg)`});setInterval(tick,1000);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),st=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// служебные борта: всегда подписаны как экипаж, не выдаются за покупателей
+const CREW=['Экипаж «Оливье»','Экипаж «Мандарин»','Экипаж «Селёдка под шубой»','Экипаж «Последний дедлайн»','Экипаж «Доешь за январь»'];
+if(!window.THREE){$('in1').textContent='Карта не загрузилась';$('in2').textContent='Обнови страницу. Билет оформляется и без неё.'}
+else try{
+const T=THREE,rn=new T.WebGLRenderer({antialias:true,alpha:true});const small=innerWidth<800;rn.setPixelRatio(Math.min(devicePixelRatio,small?1.6:2));rn.shadowMap.enabled=true;rn.shadowMap.type=T.PCFSoftShadowMap;rn.outputEncoding=T.sRGBEncoding;st.prepend(rn.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,100),W=new T.Group();sc.add(W);
+sc.add(new T.HemisphereLight(0xffe2ee,0x5a2348,.75));const sun=new T.DirectionalLight(0xfff0d8,1.0);sun.position.set(4.5,7,5.5);sun.castShadow=true;sun.shadow.mapSize.setScalar(small?1024:2048);Object.assign(sun.shadow.camera,{left:-3.6,right:3.6,top:4.6,bottom:-3,near:1,far:18});sun.shadow.bias=-.0012;sun.shadow.normalBias=.02;sc.add(sun);const rim=new T.DirectionalLight(0xff7ab0,.55);rim.position.set(-6,2,-4);sc.add(rim);
+const halo=new T.Sprite(new T.SpriteMaterial({map:glow(),color:new T.Color('#ff7a4d').convertSRGBToLinear(),transparent:true,opacity:.42,depthWrite:false,depthTest:false,blending:T.AdditiveBlending}));halo.scale.setScalar(9.6);halo.renderOrder=-1;sc.add(halo);
+const mat=(c,o={})=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:.75,flatShading:true,...o});
+const col=c=>new T.Color(c).convertSRGBToLinear();
+// планета-мандарин: юг = 2026 (тёмный), север = 2027 (снег)
+const R=2.2,g=new T.IcosahedronGeometry(R,12),p=g.attributes.position,cs=[],a=col('#4a2350'),b=col('#ff6b1a'),c0=col('#fff4ee'),v=new T.Vector3();
+for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();const n=Math.sin(v.x*5+v.z*3)*Math.cos(v.z*4-v.y*3)*.5+Math.sin(v.y*9+v.x*7)*.2;const y=v.y+n*.12;
+const c=y<-.35?a:y>.62?c0:b;const l=1+n*.1;cs.push(c.r*l,c.g*l,c.b*l);v.multiplyScalar(R*(1+n*.018));p.setXYZ(i,v.x,v.y,v.z)}
+g.setAttribute('color',new T.Float32BufferAttribute(cs,3));g.computeVertexNormals();{const e=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,flatShading:true}));e.receiveShadow=true;W.add(e)}
+const shade=o=>{o.traverse(x=>{if(x.isMesh)x.castShadow=true});return o};
+const up=new T.Vector3(0,1,0),at=(la,lo,r)=>new T.Vector3(Math.cos(la)*Math.sin(lo)*r,Math.sin(la)*r,Math.cos(la)*Math.cos(lo)*r);
+const put=(o,la,lo,r)=>{o.position.copy(at(la,lo,r));o.quaternion.setFromUnitVectors(up,o.position.clone().normalize());W.add(o);return o};
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const pine=mat(0x0f5a43),snow=mat(0xffffff),wood=mat(0x6b3a22);
+const fir=(h,big)=>{const o=new T.Group(),n=big?5:3;const s=new T.Mesh(new T.CylinderGeometry(h*.05,h*.07,h*.2,7),wood);s.position.y=h*.08;o.add(s);
+for(let i=0;i<n;i++){const k=1-i/(n+.6),m=new T.Mesh(new T.ConeGeometry(h*.36*k,h*.36,big?14:7),i%2&&!big?snow:pine);m.position.y=h*(.3+i*(big?.155:.22));o.add(m)}return o};
+for(let i=0;i<46;i++)put(shade(fir(.16+rnd()*.16)),.5+rnd()*.72,rnd()*6.283,R*.995);
+// домики 2026: окна загорятся на третьем этапе
+const winM=new T.MeshBasicMaterial({color:col('#3d2946')}),winG=[];
+for(let i=0;i<40;i++){const h=.13+rnd()*.32,o=new T.Group(),m=new T.Mesh(new T.BoxGeometry(.13,h,.13),mat([0x6d4a78,0x7d5688,0x5d3f69][i%3]));m.position.y=h/2;o.add(m);const n=Math.max(1,Math.floor(h/.13));for(let j=0;j<n;j++)for(const q of[0,1]){const x=new T.Mesh(q?new T.BoxGeometry(.135,.045,.05):new T.BoxGeometry(.05,.045,.135),winM);x.position.y=.07+j*.13;o.add(x)}
+const gl=new T.Sprite(new T.SpriteMaterial({map:glow(),color:col('#ffb347'),transparent:true,opacity:.75,depthWrite:false,blending:T.AdditiveBlending}));gl.scale.setScalar(.42);gl.position.y=h*.6;gl.visible=false;o.add(gl);winG.push(gl);put(shade(o),-.38-rnd()*.8,rnd()*6.283,R*.98)}
+// главная ёлка
+const tree=shade(fir(1.5,1));put(tree,Math.PI/2,0,R*.98);
+const sh=new T.Shape();for(let i=0;i<10;i++){const r=i%2?.075:.17,q=i*Math.PI/5;sh[i?'lineTo':'moveTo'](Math.sin(q)*r,Math.cos(q)*r)}
+const star=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false}),mat(0xffc24d,{emissive:0xff9a1f,emissiveIntensity:.45}));star.position.y=1.5;tree.add(star);
+const balls=[],bg=new T.SphereGeometry(.05,14,10);
+const ball=(i,c,s=1)=>{const h=.24+1.0*i/27,q=i*2.4,k=.5*(1-(h-.12)/1.35)+.015,m=new T.Mesh(bg,mat(c,{flatShading:false,roughness:.25}));m.position.set(Math.sin(q)*k,h,Math.cos(q)*k);m.scale.setScalar(s);tree.add(m);balls.push(m);return m};
+for(let i=1;i<27;i+=2)ball(i,[0xff6b1a,0xffb3cb,0xffc24d][i%3]);
+const mine=ball(2.61,0xff2e63,1.9);mine.position.set(.12,.62,.42);mine.visible=false;
+// этапы: каждый открывается для всех
+const ST=[[100,'Гирлянда','загорится гирлянда'],[300,'Подарки','под ёлкой появятся подарки'],[700,'Огни города','в домах 2026 года зажгутся окна'],[1500,'Сияние','начнётся северное сияние'],[3000,'Сани','прилетят сани с оленями'],[5000,'Большой салют','полуночный салют накроет всю планету']];
+const NL=100,lamps=[],LC=['#ffc24d','#ff5c8a','#6fe3ff','#ff8a2b'];let total=0,mySum=0,party=0,top=null,own=false,show=false,flights=[];
+{const gp=[];for(let i=0;i<=NL*4;i++){const f=i/(NL*4),h=.28+f*1.02,q=f*Math.PI*13,k=.5*(1-(h-.12)/1.35)+.045;gp.push(new T.Vector3(Math.sin(q)*k,h-Math.abs(Math.sin(f*NL*Math.PI/2))*.02,Math.cos(q)*k))}
+tree.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(gp),260,.006,5),mat(0x13241d)));
+for(let i=0;i<NL;i++){const m=new T.Mesh(new T.SphereGeometry(.024,10,7),new T.MeshStandardMaterial({color:col('#5a5f66'),roughness:.4}));m.scale.y=1.45;m.position.copy(gp[i*4+2]);tree.add(m);const gl=new T.Sprite(new T.SpriteMaterial({map:glow(),color:col(LC[i%4]),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));gl.scale.setScalar(.15);gl.position.copy(m.position).multiply(new T.Vector3(1.05,1,1.05));gl.visible=false;tree.add(gl);lamps.push({m,gl,c:col(LC[i%4]),on:-1})}}
+function glow(){if(glow.t)return glow.t;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.35,'rgba(255,255,255,.35)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,64,64);return glow.t=new T.CanvasTexture(c)}
+const level=(sum,i)=>Math.max(0,Math.min(1,sum-i));
+const DK=col('#5a5f66'),lamp=(l,q)=>{if(l.on===q)return;l.on=q;const e=q?.35+.65*q:0;l.m.material.color.copy(DK).lerp(l.c,e);l.m.material.emissive.copy(l.c).multiplyScalar(e);l.m.material.emissiveIntensity=.75;l.gl.visible=q>0;l.gl.material.opacity=e};
+const plural=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+const treeText=()=>total>=100?'Гирлянда горит благодаря пассажирам. Нажми на звезду, чтобы узнать, чья она.':'В гирлянде 100 ламп, каждая стоит 1 BYN. Нажми на звезду, чтобы узнать, чья она.';
+const stage=()=>ST.filter(x=>total>=x[0]).length;
+const IC={ok:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.500 4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',now:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.500 2.500 5.600 6 .6-4.500 4 1.300 6L10 14.600 4.700 17.700l1.300-6-4.500-4 6-.6Z" fill="currentColor"/></svg>',no:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.500" y="9" width="13" height="9" rx="2.500" fill="currentColor"/><path d="M6.500 9V6.500a3.500 3.500 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>'};
+const hud=()=>{const n=stage(),x=ST[n],pr=n?ST[n-1][0]:0;
+if(x){const k=x[0]-pr,a=(total-pr)/k*100,b=Math.min(100-a,mySum/k*100);$('hN').textContent=`Ещё ${x[0]-total} BYN, и ${x[2]}`;$('hA').style.width=a+'%';$('hB').style.width=b+'%'}else{$('hN').textContent='Всё открыто. До встречи в полночь';$('hA').style.width='100%';$('hB').style.width=0}
+$('hS').textContent=show?'Режим показа: денег на счёте нет, это пример. Нажимай на этапы.':`Собрано ${total} BYN. `+(mySum&&x?`${own?'Твоя сумма':'Твой билет'} добавит ещё ${mySum}.`:'');
+$('hL').innerHTML=ST.map((q,i)=>`<li class="${i<n?'ok':i==n?'now':''}" data-i="${i}">${i<n?IC.ok:i==n?IC.now:IC.no}<span>${i<=n||show?q[1]:'Секрет'}</span></li>`).join('');
+winM.color.copy(col(n>2?'#ffd27a':'#3d2946'));winG.forEach(g=>g.visible=n>2);gifts.visible=n>1;aurora.visible=n>3;sled.visible=n>4};
+$('hL').addEventListener('click',e=>{const l=e.target.closest('li');if(show&&l){total=ST[l.dataset.i][0];hud()}});
+// подарки под ёлкой
+const gifts=new T.Group();tree.add(gifts);[[.72,.2],[.66,.95],[.8,1.7],[.7,2.6],[.76,3.4],[.68,4.2],[.8,4.9],[.7,5.6],[.98,.6],[1.0,5.95]].forEach(([d,q],i)=>{const z=.13+.05*(i*7%4),y=Math.sqrt(R*R-d*d)-R*.98,o=new T.Group(),c=[0xff2e63,0xffc24d,0xffb3cb,0xff6b1a,0x6fc7e8][i%5],c2=[0xffffff,0xff2e63,0x0f5a43,0xffffff,0xff2e63][i%5];
+const b=(x,Y,Z,m,py)=>{const k=new T.Mesh(new T.BoxGeometry(x,Y,Z),mat(m));k.position.y=py;o.add(k)};b(z,z*.8,z,c,z*.4);b(z*1.03,z*.82,z*.2,c2,z*.4);b(z*.2,z*.82,z*1.03,c2,z*.4);for(const s of[-1,1]){const k=new T.Mesh(new T.TorusGeometry(z*.17,z*.05,6,12),mat(c2));k.position.set(s*z*.17,z*.93,0);o.add(k)}
+o.position.set(Math.sin(q)*d,y,Math.cos(q)*d);o.rotation.y=q*3;shade(o);gifts.add(o)});
+// северное сияние: занавес позади планеты
+const aurora=new T.Group();sc.add(aurora);const auT=(()=>{const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');for(let i=0;i<512;i+=2){const a=.35+.3*Math.sin(i*.049)+.2*Math.sin(i*.21)+.15*Math.sin(i*.61),q=x.createLinearGradient(0,128,0,0);q.addColorStop(0,'rgba(80,255,190,0)');q.addColorStop(.18,`rgba(90,255,190,${Math.max(0,a)})`);q.addColorStop(.55,`rgba(90,190,255,${Math.max(0,a*.5)})`);q.addColorStop(1,'rgba(255,90,190,0)');x.fillStyle=q;x.fillRect(i,0,2,128)}const t=new T.CanvasTexture(c);t.wrapS=T.RepeatWrapping;return t})();
+const curtains=[[3.3,2.7,1.5,.9],[4.1,3.3,2.0,.6],[5.2,3.6,2.4,.45]].map(([rad,hh,y,op],i)=>{const g=new T.CylinderGeometry(rad*1.06,rad,hh,70,1,true,Math.PI*.52,Math.PI*.96),tx=auT.clone();tx.needsUpdate=true;tx.repeat.set(1.4-i*.2,1);const m=new T.Mesh(g,new T.MeshBasicMaterial({map:tx,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending}));m.position.y=y+hh/2-.4;aurora.add(m);const base=g.attributes.position.array.slice();return{m,tx,g,base,i}});
+const wave=()=>{for(const c of curtains){c.tx.offset.x=t*.008*(c.i%2?-1:1);const a=c.g.attributes.position;for(let i=0;i<a.count;i++){const x=c.base[i*3],z=c.base[i*3+2],k=1+.07*Math.sin(x*1.7+t*.5+c.i*2);a.setX(i,x*k);a.setZ(i,z*k)}a.needsUpdate=true}};
+// сани с оленями
+const sled=new T.Group();W.add(sled);{const rod=(o,m,x,y,z,l,q,rx=0,rz=0)=>{const k=new T.Mesh(new T.CylinderGeometry(q,q,l,6),m);k.position.set(x,y,z);k.rotation.set(rx,0,rz);o.add(k)},ball=(o,m,x,y,z,a,b,c)=>{const k=new T.Mesh(new T.SphereGeometry(1,12,9),m);k.position.set(x,y,z);k.scale.set(a,b,c);o.add(k)};
+const red=mat(0xd6264f,{flatShading:false}),gold=mat(0xffc24d),fur=mat(0x9a6440,{flatShading:false}),dk=mat(0x5c3a26),bag=mat(0x0f5a43,{flatShading:false});
+const s1=new T.Shape();s1.moveTo(-.2,.02);s1.quadraticCurveTo(-.27,.24,-.21,.27);s1.lineTo(-.15,.13);s1.lineTo(.08,.13);s1.quadraticCurveTo(.2,.14,.23,.22);s1.quadraticCurveTo(.24,.02,.12,.02);const bd=new T.Mesh(new T.ExtrudeGeometry(s1,{depth:.18,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2}),red);bd.rotation.y=-Math.PI/2;bd.position.set(.09,0,0);sled.add(bd);
+for(const x of[-.09,.09]){rod(sled,gold,x,-.05,.02,.5,.011,Math.PI/2);const k=new T.Mesh(new T.TorusGeometry(.06,.011,6,10,Math.PI*.6),gold);k.position.set(x,.01,.27);k.rotation.set(0,Math.PI/2,-Math.PI/2+.1);sled.add(k);rod(sled,gold,x,-.015,.1,.07,.008);rod(sled,gold,x,-.015,-.1,.07,.008)}
+ball(sled,bag,0,.2,-.07,.1,.12,.1);ball(sled,bag,0,.32,-.07,.035,.04,.035);
+for(let i=0;i<4;i++){const d=new T.Group(),x=i%2?.085:-.085,z=.52+Math.floor(i/2)*.36;ball(d,fur,0,.06,0,.042,.047,.1);rod(d,fur,0,.12,.09,.12,.02,.6);ball(d,fur,0,.175,.14,.026,.028,.045);ball(d,i==3?mat(0xff2e2e,{emissive:0xff2020,emissiveIntensity:.8}):dk,0,.172,.187,.011,.011,.011);for(const q of[-1,1]){rod(d,dk,q*.026,.235,.12,.09,.005,-.3,-q*.45);rod(d,dk,q*.05,.25,.13,.05,.004,.5,-q*1);for(const l of[-.065,.065])rod(d,dk,q*.024,-.015,l,.1,.008,l>0?-.6:.6)}d.position.set(x,0,z);d.userData.p=i;sled.add(d)}
+for(const x of[-.085,.085])rod(sled,gold,x*.9,.06,.56,.72,.004,Math.PI/2);shade(sled);sled.scale.setScalar(1.05)}
+const ride=()=>{const q=t*.42,d=view==1?1.12:1.5,y=R+(view==1?.78:1.02)+Math.sin(t*1.3)*.06;sled.position.set(Math.sin(q)*d,y,Math.cos(q)*d);sled.rotation.set(-.08*Math.cos(t*1.3),q+Math.PI/2,.16);sled.children.forEach(c=>{if(c.userData.p!=null)c.position.y=Math.sin(t*7+c.userData.p*1.7)*.018})};
+// салют: в полночь для всех, с каждым этапом залпов больше
+const FW=[];for(let i=0;i<16;i++){const n=small?110:170,big=i>9,g=new T.BufferGeometry(),a=new Float32Array(n*3),v=[];for(let j=0;j<n;j++)v.push(new T.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar((big?1.15:.7)+rnd()*.5));g.setAttribute('position',new T.BufferAttribute(a,3));const m=new T.Points(g,new T.PointsMaterial({size:big?.23:.18,map:glow(),color:col(LC[i%4]),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));m.visible=false;m.frustumCulled=false;sc.add(m);FW.push({m,v,d:(i*.618%1)*3.2,c:big?new T.Vector3((i%2?1:-1)*(2+.45*(i%3)),.6+(i-10)*.62,-1.2):new T.Vector3((i%2?1:-1)*(.45+.35*(i%4)),R+1.3+.32*(i%4),-.4)})}
+const T0=+new Date(2027,0,1),fest=()=>{const q=Date.now()-T0;return show&&total>=5000||q>=0&&(q<864e5||total>=5000)};
+let namesOn=false;const sky=on=>{if(on==namesOn)return;namesOn=on;const L=flights.length?flights.slice(-12):['Здесь','будут','имена','пассажиров'];$('nms').replaceChildren(...(on?L.map((n,i)=>{const e=document.createElement('span');e.textContent=n;e.style.left=8+(i*29)%70+'%';e.style.top=10+(i*17)%46+'%';e.style.animationDelay=(i%6)*1+'s';return e}):[]))};
+const fire=()=>{const act=party?4+stage()*2:0;FW.forEach((f,i)=>{const q=(party-f.d+3.4)%3.4;f.m.visible=i<act&&party>f.d&&q<1.8;if(!f.m.visible)return;const a=f.m.geometry.attributes.position,e=1-Math.pow(1-q/1.8,2.4);f.v.forEach((v,j)=>a.setXYZ(j,f.c.x+v.x*e,f.c.y+v.y*e-.22*q*q,f.c.z+v.z*e));a.needsUpdate=true;f.m.material.opacity=1-Math.pow(q/1.8,4)});sky(!!party&&stage()>5)};
+// самолёт
+const mk=(body,wing)=>{const o=new T.Group(),m=mat(body,{flatShading:false}),w=mat(wing);const add=(ge,ma,x,y,z,rx=0,ry=0,rz=0)=>{const q=new T.Mesh(ge,ma);q.position.set(x,y,z);q.rotation.set(rx,ry,rz);o.add(q);return q};
+add(new T.CylinderGeometry(.055,.05,.34,14),m,0,0,0,Math.PI/2);add(new T.SphereGeometry(.055,14,10),m,0,0,.17).scale.z=1.6;add(new T.ConeGeometry(.05,.16,14),m,0,.008,-.24,-Math.PI/2);
+for(const s of[-1,1]){const W1=new T.Shape();W1.moveTo(0,.08);W1.lineTo(s*.3,-.08);W1.lineTo(s*.3,-.13);W1.lineTo(0,-.05);const e=new T.ExtrudeGeometry(W1,{depth:.012,bevelEnabled:false});add(e,w,0,-.01,0,Math.PI/2);const q=add(e,w,0,.02,-.25,Math.PI/2);q.scale.set(.42,.6,1)}
+for(const s of[-1,1])add(new T.CylinderGeometry(.022,.018,.09,10),w,s*.13,-.035,.02,Math.PI/2);add(new T.SphereGeometry(.03,10,8),mat(0x13241d),0,.03,.175).scale.set(1,.6,1);
+const F=new T.Shape();F.moveTo(0,0);F.lineTo(-.1,.13);F.lineTo(-.15,.13);F.lineTo(-.12,0);add(new T.ExtrudeGeometry(F,{depth:.012,bevelEnabled:false}),w,-.006,.03,-.17,0,-Math.PI/2);
+const hit=new T.Mesh(new T.SphereGeometry(.34,8,6),new T.MeshBasicMaterial({visible:false}));o.add(hit);o.userData.hit=hit;return o};
+const planes=[],hits=[],TN=18;
+const fly=(name,o)=>{const m=mk(o.b,o.w),el=document.createElement('span');el.className='tag '+(o.k||'');el.textContent=name;$('tags').append(el);W.add(m);const f={name,m,el,lo:o.lo,ph:o.ph,sp:o.sp,s:o.s||1,h:o.h,me:o.k=='me'};m.userData.hit.userData.f=f;hits.push(m.userData.hit);planes.push(f);{const g=new T.BufferGeometry(),c=[],q=col(o.k=='me'?'#ff9ab8':'#ffe3cf');for(let i=0;i<TN;i++){const e=Math.pow(1-i/TN,1.5)*.8;c.push(q.r*e,q.g*e,q.b*e)}g.setAttribute('position',new T.BufferAttribute(new Float32Array(TN*3),3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));f.tr=new T.Points(g,new T.PointsMaterial({size:.085,map:glow(),vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));f.tr.frustumCulled=false;W.add(f.tr)}return f};
+CREW.forEach((n,i)=>fly(n,{b:0xffe9f0,w:[0xff6b1a,0x0f5a43,0xc7598a,0x7a4a92,0xffc24d][i],lo:i*1.257+.5,ph:i*.19,sp:.02+.004*(i%3),h:.42+(i%3)*.16,s:.95}));
+const my=fly('',{b:0xffffff,w:0xff2e63,lo:.15,ph:.42,sp:.018,h:.72,s:1.5,k:'me'});
+const pos=(f,t,o)=>{const la=-.95+2.2*t;return at(la,f.lo+t*1.3,R+.12+Math.sin(Math.PI*t)*f.h).clone?at(la,f.lo+t*1.3,R+.12+Math.sin(Math.PI*t)*f.h):o};
+// звезда и её хозяин
+const se=document.createElement('span');se.className='tag st';se.textContent='Звезда свободна';$('tags').append(se);
+const sHit=new T.Mesh(new T.SphereGeometry(.3,8,6),new T.MeshBasicMaterial({visible:false}));star.add(sHit);sHit.userData.star=1;hits.push(sHit);
+const starInfo=()=>{$('in1').textContent=top?'Звезда: '+top.n:'Звезда пока свободна';$('in2').textContent=top?`${top.s} BYN. Чтобы забрать звезду, нужно больше. `:'Её получит самый щедрый пассажир: имя и ссылка будут на верхушке ёлки.';
+if(top&&/^https:\/\//.test(top.url||'')){const a=document.createElement('a');a.href=top.url;a.target='_blank';a.rel='noopener nofollow';a.textContent='Открыть страницу';a.style.color='inherit';a.style.fontWeight='700';$('in2').append(a)}};
+// снег
+const sg=new T.BufferGeometry(),sp=[];for(let i=0;i<420;i++){const q=new T.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(3.4+rnd()*6);sp.push(q.x,q.y,q.z)}sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));const sn=new T.Points(sg,new T.PointsMaterial({color:0xffe9f0,size:.06,map:glow(),depthWrite:false,transparent:true,opacity:.9}));sc.add(sn);
+let view=0,ry=0,rx=.12,trx=.12,drag=null,D=8.6,look=new T.Vector3(0,.35,0),w=1,h=1,sel=null,t=0,last=0,on=true;
+const setV=n=>{view=n;[0,1,2].forEach(i=>$('v'+i).setAttribute('aria-pressed',i==n))};
+[0,1,2].forEach(i=>$('v'+i).onclick=()=>{setV(i);const x=[['Все рейсы','Потяни планету, чтобы повернуть. Нажми на самолёт.'],['Ёлка 2027',treeText()],[my.name,'Так твой борт увидят все, кто откроет карту.']][i];$('in1').textContent=x[0];$('in2').textContent=x[1]});
+const size=()=>{w=st.clientWidth;h=st.clientHeight;rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};const ro=new ResizeObserver(size);ro.observe(st);size();
+const cv=rn.domElement;cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,ry,trx,0];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];drag[4]=Math.max(drag[4],Math.abs(x)+Math.abs(y));ry=drag[2]+x*.007;trx=Math.max(-.5,Math.min(1.1,drag[3]+y*.005))});
+cv.addEventListener('pointercancel',()=>drag=null);
+const ray=new T.Raycaster();cv.addEventListener('pointerup',e=>{if(drag&&drag[4]<7){const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const x=ray.intersectObjects(hits)[0];if(x&&x.object.userData.star)starInfo();else if(x){const f=x.object.userData.f;$('in1').textContent=f.name;$('in2').textContent=f.me?'Это твой билет. После оплаты самолёт увидят все.':f.name.startsWith('Экипаж')?'Служебный рейс авиакомпании. Рядом ещё много места.':'Пассажир летит в 2027.'}}drag=null});
+const io=new IntersectionObserver(e=>on=e[0].isIntersecting);io.observe(st);
+const A=new T.Vector3(),B=new T.Vector3(),M=new T.Matrix4(),N=new T.Vector3(),cp=new T.Vector3(0,1,10.4),lk=new T.Vector3(0,.72,0);
+const frame=now=>{requestAnimationFrame(frame);if(!on)return;const dt=Math.min(.05,(now-last)/1e3||0);last=now;if(!still)t+=dt;
+if(!drag&&!still&&view!=1)ry+=dt*(view==2?.03:.07);rx+=(trx-rx)*.1;
+W.rotation.set(rx,ry,0);sn.rotation.y=t*.02;star.rotation.y=-ry+Math.sin(t*.9)*.55;
+const far=w/h<.9?13:10.4;lamps.forEach((l,i)=>lamp(l,level(total+(still||t%1.1<.65?mySum:0),i)));party=fest()&&!still?party+dt:0;fire();if(aurora.visible)wave();if(sled.visible)ride();halo.material.opacity=.38+.05*Math.sin(t*.8);
+for(const f of planes){const q=(f.ph+t*f.sp)%1;A.copy(pos(f,q));B.copy(pos(f,Math.min(q+.01,1.01)));N.copy(A).normalize();f.m.position.copy(A);const z=B.sub(A).normalize(),x=new T.Vector3().crossVectors(N,z).normalize(),y=new T.Vector3().crossVectors(z,x);M.makeBasis(x,y,z);f.m.quaternion.setFromRotationMatrix(M);f.m.scale.setScalar(f.s*Math.min(1,q*14,(1-q)*14+.02));const a=f.tr.geometry.attributes.position;for(let i=0;i<TN;i++){A.copy(pos(f,Math.max(0,q-.018-i*.0075)));a.setXYZ(i,A.x,A.y,A.z)}a.needsUpdate=true}
+W.updateMatrixWorld();
+if(view==1){A.set(0,R+.75,0).applyMatrix4(W.matrixWorld);if(w/h<.9)A.y+=.42;lk.lerp(A,.07);B.set(A.x,A.y+.5,A.z+(w/h<.9?4.9:3.7));cp.lerp(B,.07)}
+else if(view==2){my.m.getWorldPosition(A);lk.lerp(A,.08);B.copy(A).normalize().multiplyScalar(A.length()+2.4);B.y+=.5;cp.lerp(B,.06)}
+else{A.set(0,w/h<.9?1.75:.72,0);lk.lerp(A,.07);B.set(0,w/h<.9?1.95:1,w/h<.9?14.5:far);cp.lerp(B,.07)}
+cam.position.copy(cp);cam.lookAt(lk);rn.render(sc,cam);
+const used=[];star.getWorldPosition(A);A.y+=.24;A.project(cam);{const ew=se.offsetWidth,X=Math.max(8,Math.min(w-ew-8,(A.x*.5+.5)*w-ew/2)),Y=Math.max(4,(.5-A.y*.5)*h-30),no=view==2;if(!no)used.push([X,Y,ew]);se.style.opacity=no?0:1;se.style.transform=`translate(${X}px,${Y}px)`}for(const f of[my,...planes.filter(x=>x!=my)]){f.m.getWorldPosition(A);N.copy(cam.position).sub(A).normalize();ray.set(A,N);const bk=(()=>{const b=A.dot(N),c=A.lengthSq()-R*R*.98;return b<0&&b*b-c>0})();A.y+=.2*f.s;A.project(cam);const x=(A.x*.5+.5)*w,yy=(.5-A.y*.5)*h,ew=f.el.offsetWidth;
+const X=Math.max(8,Math.min(w-ew-8,x-ew/2)),Y=yy-30,hit=used.some(u=>X<u[0]+u[2]+6&&u[0]<X+ew+6&&Math.abs(Y-u[1])<34),no=bk||A.z>1||hit||x<0||x>w||(view==1&&!f.me);if(!no)used.push([X,Y,ew]);f.el.style.opacity=no?0:1;f.el.style.transform=`translate(${X}px,${Y}px)`}
+};
+window.setBoard=(n,sum,o)=>{my.name=n;my.el.textContent=n;my.s=1.5+Math.min(1.1,sum/60);my.el.className='tag '+(sum>=50?'fl':'me');mine.visible=sum>=15;mine.scale.setScalar(1.5+Math.min(1.1,sum/50));mySum=sum;own=!!o;hud()};
+const tint=[[0xffffff,0xff6b1a],[0xffe9f0,0xff2e63],[0xfff3d6,0x0f5a43],[0xffb3cb,0x7a4a92],[0xd8f3ff,0x1f7a8c]];
+window.addFlights=d=>{if(!show)total=Math.max(0,+d.total||0);if(d.top&&d.top.n){top={n:String(d.top.n).slice(0,30),s:+d.top.s||0,url:String(d.top.url||'')};se.textContent=top.n}flights=(d.flights||[]).map(x=>String(x.n).slice(0,34));(d.flights||[]).slice(-40).forEach((x,i)=>{const c=tint[i%5],q=+x.s||0;fly(String(x.n).slice(0,34),{b:c[0],w:c[1],lo:i*2.399,ph:(i*.137)%1,sp:.016+.003*(i%4),h:.4+(i%5)*.13,s:Math.min(2.4,1.05+q/45),k:q>=50?'fl':''})});hud();if(view==1)$('in2').textContent=treeText();else if((d.flights||[]).length){$('in1').textContent='В небе '+d.flights.length+' '+plural(d.flights.length,'пассажир','пассажира','пассажиров');$('in2').textContent='Нажми на самолёт, чтобы узнать, кто летит.'}};
+fetch('flights.json').then(q=>q.ok?q.json():0).then(d=>d&&window.addFlights(d)).catch(()=>{});
+window.focusBoard=()=>{$('v2').click();$('map').scrollIntoView({behavior:still?'auto':'smooth'})};
+hud();window.syncBoard&&window.syncBoard();
+const demoShow=()=>{if(location.hash!='#pokaz')return;show=true;total=5000;hud();$('in1').textContent='Режим показа';$('in2').textContent='Так всё выглядит, когда открыты все этапы. Нажимай на них сверху.';$('map').scrollIntoView()};addEventListener('hashchange',demoShow);demoShow();
+if(window.DBG)window.DBG({my,W});
+requestAnimationFrame(frame);
+}catch(e){$('in1').textContent='3D здесь не запускается';$('in2').textContent='Билет можно оформить и без карты.';console.error(e)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
