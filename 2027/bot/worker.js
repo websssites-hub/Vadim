@@ -1,8 +1,9 @@
 // Бот «Оливье Авиа»: Cloudflare Worker, один файл.
-// Привязки: KV (хранилище). Секреты: BOT_TOKEN, HOOK (любая длинная строка), ADMIN (id владельца в Telegram, цифры).
+// Привязка: KV (хранилище). Секрет: BOT_TOKEN. Владелец: первый, кто напишет боту с ником OWNER, дальше только его id.
 // Правило Telegram: цифровые товары внутри бота продаются только за звёзды. Реквизиты карты бот не отправляет.
 const SITE = 'https://websssites-hub.github.io/Vadim/2027/';
 const ORIGIN = 'https://websssites-hub.github.io';
+const OWNER = 'vadia328';
 const HUMAN = '@Vadia328';
 const CLASS = { b: ['Бизнес', 9, 150], j: ['Первый', 15, 250], g: ['Вся компания', 29, 480] }; // название, BYN, звёзды
 const PER_BYN = 17; // звёзд за 1 BYN для «назови самолёт»
@@ -21,6 +22,17 @@ const api = async (env, method, body) => {
   return r.json();
 };
 const say = (env, chat, text, extra = {}) => api(env, 'sendMessage', { chat_id: chat, text, link_preview_options: { is_disabled: true }, ...extra });
+
+// секрет для адреса /hook выводится из токена, отдельно хранить его не нужно
+const hookKey = async env => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hook:' + env.BOT_TOKEN)))].map(x => x.toString(16).padStart(2, '0')).join('');
+const adminId = env => env.KV.get('admin');
+const isAdmin = async (env, from) => {
+  const id = await adminId(env);
+  if (id) return id === String(from?.id);
+  if (String(from?.username || '').toLowerCase() !== OWNER) return false;
+  await env.KV.put('admin', String(from.id)); return true;
+};
+const tell = async (env, text) => { const id = await adminId(env); if (id) await say(env, id, text); };
 
 const load = async env => (await env.KV.get('state', 'json')) || { total: 0, top: null, flights: [] };
 const save = (env, s) => env.KV.put('state', JSON.stringify(s));
@@ -45,14 +57,14 @@ const invoice = async (env, chat, id, o) => {
 };
 
 async function message(env, m) {
-  const chat = m.chat.id, text = m.text || '', admin = String(m.from?.id) === String(env.ADMIN);
+  const chat = m.chat.id, text = m.text || '', admin = await isAdmin(env, m.from);
 
   if (m.successful_payment) {
     const p = m.successful_payment, id = p.invoice_payload, key = 'pay:' + p.telegram_payment_charge_id;
     if (await env.KV.get(key)) return; // Telegram мог прислать событие повторно
     const o = await env.KV.get('order:' + id, 'json');
     await env.KV.put(key, JSON.stringify({ id, user: m.from.id, stars: p.total_amount, at: Date.now() }));
-    if (!o) { await say(env, chat, `Оплата прошла, но заказ не нашёлся. Напиши ${HUMAN}, всё решим.`); await say(env, env.ADMIN, `Оплата без заказа: ${p.telegram_payment_charge_id}`); return; }
+    if (!o) { await say(env, chat, `Оплата прошла, но заказ не нашёлся. Напиши ${HUMAN}, всё решим.`); await tell(env, `Оплата без заказа: ${p.telegram_payment_charge_id}`); return; }
     if (o.kind == 'plane') {
       const { star } = await board(env, o.name, o.sum, o.url);
       await say(env, chat, `Борт «${o.name}» в воздухе!${star ? ' И звезда на ёлке теперь твоя.' : ''}\n\n${SITE}#map`);
@@ -60,7 +72,7 @@ async function message(env, m) {
       await board(env, first(o.d.n), CLASS[o.d.c][1]);
       await say(env, chat, `Билет готов! Отправь эту ссылку другу:\n\n${SITE}#b=${pack(o.d)}\n\nСамолёт уже на карте: ${SITE}#map`);
     }
-    await say(env, env.ADMIN, `Оплачено: ${p.total_amount} звёзд, ${o.kind == 'plane' ? 'самолёт ' + o.name : 'билет ' + o.d.n}\nВозврат: /refund ${m.from.id} ${p.telegram_payment_charge_id}`);
+    await tell(env, `Оплачено: ${p.total_amount} звёзд, ${o.kind == 'plane' ? 'самолёт ' + o.name : 'билет ' + o.d.n}\nВозврат: /refund ${m.from.id} ${p.telegram_payment_charge_id}`);
     return;
   }
 
@@ -68,6 +80,7 @@ async function message(env, m) {
     const id = text.split(' ')[1];
     const o = id && /^[a-z0-9]{8,32}$/.test(id) ? await env.KV.get('order:' + id, 'json') : null;
     if (o) return invoice(env, chat, id, o);
+    if (admin) return say(env, chat, 'Привет, капитан! Я узнал тебя.\n\nПерешли мне текст заказа, и я сделаю ссылку.\n/add Саша 50 https://… добавить самолёт\n/undo убрать последний\n/stat сколько собрано');
     return say(env, chat, 'Привет! Это касса «Оливье Авиа».\n\nСобери билет на сайте, и я сразу пришлю ссылку для друга.', { reply_markup: { inline_keyboard: [[{ text: 'Собрать билет', url: SITE }]] } });
   }
   if (text == '/terms') return say(env, chat, TERMS);
@@ -111,7 +124,7 @@ export default {
     }
 
     if (u.pathname == '/hook' && req.method == 'POST') {
-      if (!env.HOOK || req.headers.get('x-telegram-bot-api-secret-token') !== env.HOOK) return new Response('no', { status: 403 });
+      if (!env.BOT_TOKEN || req.headers.get('x-telegram-bot-api-secret-token') !== await hookKey(env)) return new Response('no', { status: 403 });
       const x = await req.json();
       try {
         if (x.pre_checkout_query) {
@@ -119,7 +132,7 @@ export default {
           await api(env, 'answerPreCheckoutQuery', { pre_checkout_query_id: q.id, ok, ...(ok ? {} : { error_message: 'Заказ устарел. Собери билет на сайте ещё раз.' }) });
         } else if (x.callback_query) {
           const q = x.callback_query, p = String(q.data || '').split('|');
-          if (String(q.from.id) === String(env.ADMIN) && p[0] == 'add') {
+          if (p[0] == 'add' && await isAdmin(env, q.from)) {
             const { s } = await board(env, p[2] || 'Пассажир', +p[1] || 0);
             await api(env, 'editMessageText', { chat_id: q.message.chat.id, message_id: q.message.message_id, text: `«${p[2]}» на карте. Собрано ${s.total} BYN.` });
           }
@@ -129,11 +142,13 @@ export default {
       return new Response('ok');
     }
 
-    // разовая настройка: /setup?key=HOOK привязывает бота к этому адресу
-    if (u.pathname == '/setup' && env.HOOK && u.searchParams.get('key') === env.HOOK) {
-      const a = await api(env, 'setWebhook', { url: u.origin + '/hook', secret_token: env.HOOK, allowed_updates: ['message', 'callback_query', 'pre_checkout_query'] });
+    // разовая настройка: /setup привязывает бота к этому же адресу, повторный вызов безвреден
+    if (u.pathname == '/setup') {
+      if (!env.BOT_TOKEN) return json({ ok: false, description: 'Нет BOT_TOKEN' });
+      const me = await api(env, 'getMe', {});
+      const a = await api(env, 'setWebhook', { url: u.origin + '/hook', secret_token: await hookKey(env), allowed_updates: ['message', 'callback_query', 'pre_checkout_query'] });
       await api(env, 'setMyCommands', { commands: [{ command: 'start', description: 'Собрать билет' }, { command: 'terms', description: 'Условия' }, { command: 'paysupport', description: 'Вопросы по оплате' }] });
-      return json({ ok: a.ok, description: a.description });
+      return json({ ok: a.ok, bot: me.result?.username, description: a.description });
     }
     return new Response('Оливье Авиа', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   }
