@@ -151,11 +151,12 @@ export default {
       const o = /^[a-z0-9]{20}$/.test(id) ? await env.KV.get('order:' + id, 'json') : null;
       if (!o) { if (/2027|plane/i.test(names)) await tell(env, `Payhip: оплата $${cents / 100} без заказа. ${names}, ${who}. Напиши покупателю, как назвать билет.`); return new Response('ok'); }
       const need = o.kind == 'plane' ? 200 : { b: 500, j: 900 }[o.d.c] || 500;
-      if (x.currency != 'USD' || cents < need) { await tell(env, `Payhip: заказ ${id} оплачен не полностью: ${cents / 100} ${cut(x.currency, 5)} вместо $${need / 100}. ${who}`); return new Response('ok'); }
+      const promo = (x.items || []).some(i => i.used_coupon); // купоны создаёт только владелец магазина
+      if (!promo && (x.currency != 'USD' || cents < need)) { await tell(env, `Payhip: заказ ${id} оплачен не полностью: ${cents / 100} ${cut(x.currency, 5)} вместо $${need / 100}. ${who}`); return new Response('ok'); }
       const usd = Math.round(cents / 100);
       await env.KV.put('order:' + id, JSON.stringify(o), { expirationTtl: 5184000 });
       await env.KV.put('paid:' + id, '1', { expirationTtl: 5184000 });
-      const { star } = await board(env, o.kind == 'plane' ? o.name : first(o.d.n), usd, '', 'en');
+      const { star } = usd ? await board(env, o.kind == 'plane' ? o.name : first(o.d.n), usd, '', 'en') : { star: false }; // бесплатный заказ на карту не попадает
       await tell(env, `Payhip: +$${cents / 100}, ${o.kind == 'plane' ? 'самолёт ' + o.name : 'билет ' + o.d.n}${star ? ', забрал звезду' : ''}\n${who}${o.d ? `\nСсылка, если попросит: ${SITE}en/#b=${pack(o.d)}` : ''}`);
       return new Response('ok');
     }
