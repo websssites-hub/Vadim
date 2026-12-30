@@ -58,6 +58,7 @@ form .btn{background:var(--pink);color:var(--pine);text-align:center}
 form button{background:var(--pink);color:var(--pine)}
 form button.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}
 form :focus-visible{outline-color:var(--pink)}
+.mine{background:var(--paper);color:var(--pine);border-radius:22px;padding:20px 22px;margin:22px 0 0;display:grid;gap:6px}.mine b{font:700 clamp(19px,2.6vw,26px)/1.2 Unbounded,sans-serif;overflow-wrap:anywhere}.mine div{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.mine button{background:var(--ice);color:var(--pine)}.mine[hidden],.mine [hidden]{display:none}
 
 .pass{--c:var(--pine);--ct:#fff;display:grid;grid-template-columns:minmax(0,1fr) 28%;transform:rotate(-2.2deg);filter:drop-shadow(0 22px 0 #b93d0055)}
 .pass>div{background:var(--paper);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
@@ -93,9 +94,10 @@ form :focus-visible{outline-color:var(--pink)}
 </svg>
 <div class="in">
 <div class="top"><span class="u">Clementine Air</span><span>Takeoff in <span class="t" id="cd">…</span></span></div>
-<div class="mine" id="mine" role="status" hidden><b id="mt1"></b><span id="mt2"></span><div id="mb" hidden><a class="btn" id="mo" target="_blank" rel="noopener">Open the ticket</a><button type="button" id="ms">Send it</button><button type="button" id="mc">Copy link</button></div></div>
+<div class="mine" id="w2" role="status" hidden><b id="w2a"></b><span id="w2b"></span><div id="w2c" hidden><a class="btn" id="w2o" target="_blank" rel="noopener">Open the second ticket</a><button type="button" id="w2s">Send it</button><button type="button" id="w2k">Copy link</button></div></div>
+<div class="mine" id="mine" role="status" hidden><b id="mt1"></b><span id="mt2"></span><div id="mb" hidden><a class="btn" id="mo" target="_blank" rel="noopener">Open the ticket</a><button type="button" id="ms">Send it</button><button type="button" id="mc">Copy link</button></div><div id="m2" hidden><button type="button" id="m2b" style="background:var(--pink)">Your second ticket is free</button></div></div>
 <h1>A ticket to 2027</h1>
-<p class="lead">The gift you don’t have to wrap. Your friend opens a link, boards the flight and finds what’s inside.</p>
+<p class="lead">The gift you don’t have to wrap. Your friend opens a link, boards the flight and finds what’s inside. Buy one ticket, the second is on us.</p>
 <div class="desk">
 <form id="f">
 <div class="for"><label for="g0"><input type="radio" name="g" id="g0" value="0"><span>For me</span></label><label for="g1"><input type="radio" name="g" id="g1" value="1" checked><span>A gift</span></label></div>
@@ -237,7 +239,6 @@ dialog::backdrop{background:var(--m)}
 .own li b{font:700 18px Unbounded,sans-serif;color:var(--pink)}
 .own li.on{background:var(--pink);color:var(--pine);border-radius:12px}.own li.on b{color:var(--pine)}
 .two{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}.own .btn{background:var(--m);color:#1d0d06}.own button:not(.btn){background:none;box-shadow:inset 0 0 0 2px #ffffff80}
-.mine{background:var(--paper);color:var(--pine);border-radius:22px;padding:20px 22px;margin:22px 0 0;display:grid;gap:6px}.mine b{font:700 clamp(19px,2.6vw,26px)/1.2 Unbounded,sans-serif;overflow-wrap:anywhere}.mine div{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.mine button{background:var(--ice);color:var(--pine)}
 @media(max-width:560px){.own{grid-template-columns:minmax(0,1fr)}.own li{grid-template-columns:96px minmax(0,1fr)}}
 .tip :focus-visible{outline-color:var(--pink)}
 @media(max-width:800px){.tip .in{grid-template-columns:minmax(0,1fr)}}
@@ -261,7 +262,8 @@ footer{background:var(--m);color:var(--pine);padding:26px max(5vw,16px);font-wei
 </style>
 <section class="band faq"><div class="in"><h2>Before takeoff</h2><div>
 <details open><summary>So where’s the actual gift?</summary><p>You give it: a trip, a dinner, cash or a promise. The ticket is how they find out.</p></details>
-<details><summary>How do I pay?</summary><p>Through Payhip, by card or PayPal. Then come back to this page in the same browser: your ticket link shows up here, usually within a minute. If it doesn’t, reply to the receipt and we’ll send it or refund you.</p></details>
+<details><summary>How do I pay?</summary><p>Through Payhip, by card or PayPal. Then come back to this page in the same browser: your ticket link shows up here, usually within a couple of minutes. If it doesn’t, reply to the receipt and we’ll send it or refund you.</p></details>
+<details><summary>How do I get the second ticket?</summary><p>When your ticket is ready, a “Your second ticket is free” button shows up next to it. Add a name and a gift, and it’s done. The second ticket is always Business, one for each Business or First ticket you buy. It gets a plane on the map too.</p></details>
 <details><summary>What does “At midnight” mean?</summary><p>You can send the link early. Until midnight on January 1, their local time, your friend sees a countdown. Then boarding opens.</p></details>
 <details><summary>Who can see the name on the map?</summary><p>Anyone who opens the site. We show the first name only, and never the gift. Want your plane removed? Reply to your receipt.</p></details>
 <details><summary>Will there really be fireworks?</summary><p>Yes. Everyone who has the map open at their local midnight will see them. Each unlocked stage adds more, and at $3000 they cover the whole planet with passengers’ names in the sky.</p></details>
@@ -275,7 +277,7 @@ footer{background:var(--m);color:var(--pine);padding:26px max(5vw,16px);font-wei
 const $=i=>document.getElementById(i);
 const T={
 e:['Economy','0','Just an image with our ad on it, no surprise inside. A kid kicks your seat the whole way.','yesterday’s salad','Ad: get your own ticket at Clementine Air'],
-b:['Business','5','A link with your surprise inside, no ads, and a plane on the map.','unlimited clementines',''],
+b:['Business','5','A link with your surprise inside, no ads, and a plane on the map. A second one like it is free.','unlimited clementines',''],
 j:['First','9','Everything in Business, plus a bigger plane and a named ornament on the 2027 tree.','champagne and silence','Includes a named ornament on the 2027 tree']};
 const R=[['deadlines and “maybe later”','friends, the cat, 30 more minutes of sleep'],['exes and their stories','a new playlist'],['gym membership (used once)','gym membership (new)'],['37 open tabs','one that matters'],['3 a.m. anxiety','sleeping till noon'],['“starting Monday”','an actual Monday'],['meetings that could’ve been emails','a vacation']];
 const S=['1A, window','7B, by the fridge','20C, by the tree','27A, next to a dream'];
@@ -291,12 +293,22 @@ const box=()=>{try{return JSON.parse(localStorage.getItem('clem')||'[]')}catch(e
 const pay=async(btn,out,key,body)=>{if(!live(key)){out.textContent='Checkout opens very soon. Everything else already works.';return}const was=btn.textContent;btn.disabled=true;btn.textContent='Opening checkout…';out.textContent='';try{const q=await fetch(API+'/order',{method:'POST',body:JSON.stringify({l:'en',...body}),signal:AbortSignal.timeout?.(9000)}),o=await q.json();if(!o.id)throw 0;keep([...box(),{id:o.id,k:key,n:body.d?.n||body.name,at:Date.now()}]);out.textContent='Opening secure checkout. Your ticket will be waiting on this page.';location.href=`https://payhip.com/buy?link=${KEY[key]}&metadata[order]=${o.id}`}catch(e){out.textContent='Couldn’t reach checkout. Please try again in a minute.'}btn.disabled=false;btn.textContent=was};
 let got='';const mine=()=>{const B=box(),back=location.hash=='#paid',w=B.filter(o=>!o.link&&!o.done&&Date.now()-o.at<1728e5),ready=B.filter(o=>o.link).pop(),up=B.filter(o=>o.done).pop();
 $('mine').hidden=!(ready||(back&&(w.length||up||!B.length))||w.some(o=>Date.now()-o.at<9e5&&back));if($('mine').hidden)return w;
-const last=w[w.length-1],res=B.find(o=>o.id==got)||(back?B.filter(o=>o.link||o.done).pop():ready||up),wait=back&&last&&!(res&&(res.id==got||res.at>last.at));$('mb').hidden=!(res?.link&&!wait);
+const last=w[w.length-1],res=B.find(o=>o.id==got)||(back?B.filter(o=>o.link||o.done).pop():ready||up),wait=back&&last&&!(res&&(res.id==got||res.at>last.at));$('mb').hidden=!(res?.link&&!wait);$('m2').hidden=$('mb').hidden||!!FREE||!$('w2c').hidden;
 if(wait){$('mt1').textContent='Checking your payment…';$('mt2').textContent='This can take a couple of minutes. Keep this page open.'}
-else if(res?.link){$('mt1').textContent=`${res.n}’s ticket is ready`;$('mt2').textContent='Send this link. The gift stays hidden until boarding.';$('mo').href=res.link;$('mb').dataset.u=res.link}
+else if(res?.link){$('mt1').textContent=`${res.n}’s ticket is ready`;$('mt2').textContent='Send this link. The gift stays hidden until boarding.';$('mo').href=res.link;$('mb').dataset.u=res.link;$('m2').dataset.i=res.id}
 else if(res){$('mt1').textContent='Your plane is in the air';$('mt2').textContent='Find it on the map below.'}
 else{$('mt1').textContent='Can’t see your ticket here';$('mt2').textContent='Open this page in the browser where you built it, or reply to your Payhip receipt and we’ll send the link.'}return w};
 let polls=0;const poll=async()=>{const w=mine();if(!w.length||polls++>60)return;const B=box();let ch=false;for(const o of w.slice(-3))try{const q=await(await fetch(API+'/ticket?id='+o.id)).json();if(q.paid){const x=B.find(y=>y.id==o.id);if(q.link)x.link=q.link;else x.done=1;got=o.id;ch=true}}catch(e){}if(ch){keep(B);mine();$('mine').scrollIntoView({block:'center'})}if(mine().length)setTimeout(poll,location.hash=='#paid'?8000:30000)};
+let FREE='';const CTA=$('cta').textContent;
+const two=(a,b,link)=>{$('w2').hidden=false;$('w2a').textContent=a;$('w2b').textContent=b;$('w2c').hidden=!link;if(link){$('w2o').href=link;$('w2c').dataset.u=link}$('w2').scrollIntoView({block:'center'})};
+const twoReady=link=>{let n='';try{n=unpack(link.split('#b=')[1]).n}catch(e){}two(`${n}’s ticket is ready too`,'Send this link. The gift stays hidden until boarding.',link)};
+const freeOn=async id=>{if(!/^[a-z0-9]{20}$/.test(id))return;let q;try{q=await(await fetch(API+'/second?id='+id)).json()}catch(e){return two('No connection','Refresh the page in a minute. Your second ticket isn’t going anywhere.')}
+if(q.link)return twoReady(q.link);if(!q.ok)return two('Can’t find your second ticket yet','Try again in a minute. If that doesn’t help, reply to your Payhip receipt.');
+FREE=id;$('c-b').checked=true;$('nm').value=$('gi').value='';for(const i of['nm','gi'])$(i).dispatchEvent(new Event('input',{bubbles:true}));two('Your second ticket is on us','Who’s coming with you? Add a name and a gift below.');$('nm').focus({preventScroll:true})};
+const claim=async()=>{const say=(t,i)=>{$('ok').textContent=t;i&&$(i).focus()};if(!$('nm').value.trim())return say('Who is flying?','nm');if($('g1').checked&&!$('gi').value.trim()&&!exOk.two){exOk.two=1;return say('Add a gift, or press again to send it without one.','gi')}
+const B=$('ord');if(B.dataset.w)return;B.dataset.w=1;say('Printing your second ticket…');try{const q=await(await fetch(API+'/second',{method:'POST',body:JSON.stringify({id:FREE,d:data()})})).json();if(!q.link)throw 0;FREE='';$('w2c').hidden=false;if(/^#free=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);draw();twoReady(q.link)}catch(e){say('That didn’t work. Please try again in a minute.')}delete B.dataset.w};
+$('w2k').addEventListener('click',()=>navigator.clipboard?.writeText($('w2c').dataset.u).then(()=>$('w2k').textContent='Copied',()=>{}));$('w2s').hidden=!navigator.share;$('w2s').addEventListener('click',()=>navigator.share({title:'A ticket to 2027',text:'You have a ticket to 2027. Ready to board?',url:$('w2c').dataset.u}).catch(()=>{}));
+const freeHash=()=>{const q=location.hash.match(/^#free=(\w+)$/);if(q)freeOn(q[1])};addEventListener('hashchange',freeHash);
 
 const pack=o=>{let b='';new TextEncoder().encode(JSON.stringify(o)).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unpack=q=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));
@@ -308,14 +320,14 @@ $('ps').dataset.c=c;$('cl').textContent=t[0];$('pn').textContent=$('p2').textCon
 $('pl').textContent=$('lv').value.trim()||'the extra stuff';$('pt').textContent=$('tk').value.trim()||'the good stuff';
 const s=c=='e'?'38E, by the toilet':S[[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%S.length];
 $('st').textContent=s;$('s2').textContent=s.split(',')[0];const su=c!='e'&&gfOn();$('mt').textContent=su?'Gift on board':'On board';$('ml').textContent=su?'opens after boarding':t[3];const gf=$('g1').checked;$('frl').hidden=$('gi').parentNode.hidden=!gf;$('ad').textContent=[gf&&$('fr').value.trim()?'A gift from '+$('fr').value.trim():'',t[4]].filter(Boolean).join('. ');$('ok').textContent='';
-$('wh').hidden=!gf||c=='e';$('eye').hidden=c=='e';$('ord').hidden=c=='e';$('png').hidden=c!='e';$('ord').textContent=`Get it for $${t[1]}`;$('ok').dataset.x=''};
+$('wh').hidden=!gf||c=='e';$('eye').hidden=c=='e';$('ord').hidden=c=='e';$('png').hidden=c!='e';$('ord').textContent=`Get 2 tickets for $${t[1]}`;if(FREE){$('ord').textContent='Get it free';}$('cta').textContent=FREE?'Fill in the second ticket':CTA;if($('m2'))$('m2').hidden=!!FREE||!$('w2c').hidden||!$('m2').dataset.i};
 const data=()=>({n:$('nm').value.trim()||'Friend',f:$('g1').checked?$('fr').value.trim():'',g:gfOn()||'',l:$('lv').value.trim(),t:$('tk').value.trim(),m:$('w1').checked&&$('g1').checked?1:0,c:cur()});
 
-$('f').addEventListener('input',draw);$('nm').addEventListener('input',()=>{$('bn').value=`The ${$('nm').value.trim()||'Nameless'} Express`;own()});$('tar').addEventListener('change',()=>{tipOn=false;draw();own()});
+$('f').addEventListener('input',draw);$('nm').addEventListener('input',()=>{$('bn').value=`The ${$('nm').value.trim()||'Nameless'} Express`;own()});$('tar').addEventListener('change',()=>{tipOn=false;if(FREE)$('c-b').checked=true;draw();own()});
 $('rnd').addEventListener('click',()=>{k=(k+1)%R.length;for(const[i,v]of[['lv',R[k][0]],['tk',R[k][1]]]){$(i).value=v;$(i).dispatchEvent(new Event('input',{bubbles:true}))}});
 $('f').addEventListener('submit',e=>e.preventDefault());
-const exOk={};$('ord').addEventListener('click',()=>{const g=$('g1').checked,bad=[['nm',['','Sam Tangerine'],'That’s our example. Who is flying?',1],['gi',['A weekend in the mountains, January 16'],'That’s our example gift. Type yours, or press again if it’s right.',0],['fr',['Alex'],'Check who it’s from, or press again if it’s right.',0]].find(([k,v,,must])=>(k=='nm'||g)&&v.includes($(k).value.trim())&&(must||!exOk[k]));if(bad){exOk[bad[0]]=1;$(bad[0]).focus();$(bad[0]).select();$('ok').textContent=bad[2];return}pay($('ord'),$('ok'),cur(),{d:data()})});$('ord2').addEventListener('click',()=>pay($('ord2'),$('ok2'),'plane',{kind:'plane',name:$('bn').value.trim(),sum:Math.max(2,Math.round(+$('sm').value||2))}));
-$('mc').addEventListener('click',()=>navigator.clipboard?.writeText($('mb').dataset.u).then(()=>$('mc').textContent='Copied',()=>{}));$('ms').hidden=!navigator.share;$('ms').addEventListener('click',()=>navigator.share({title:'A ticket to 2027',text:'You have a ticket to 2027. Ready to board?',url:$('mb').dataset.u}).catch(()=>{}));addEventListener('hashchange',mine);
+const exOk={};$('ord').addEventListener('click',()=>{if(FREE)return claim();const g=$('g1').checked,bad=[['nm',['','Sam Tangerine'],'That’s our example. Who is flying?',1],['gi',['A weekend in the mountains, January 16'],'That’s our example gift. Type yours, or press again if it’s right.',0],['fr',['Alex'],'Check who it’s from, or press again if it’s right.',0]].find(([k,v,,must])=>(k=='nm'||g)&&v.includes($(k).value.trim())&&(must||!exOk[k]));if(bad){exOk[bad[0]]=1;$(bad[0]).focus();$(bad[0]).select();$('ok').textContent=bad[2];return}pay($('ord'),$('ok'),cur(),{d:data()})});$('ord2').addEventListener('click',()=>pay($('ord2'),$('ok2'),'plane',{kind:'plane',name:$('bn').value.trim(),sum:Math.max(2,Math.round(+$('sm').value||2))}));
+$('mc').addEventListener('click',()=>navigator.clipboard?.writeText($('mb').dataset.u).then(()=>$('mc').textContent='Copied',()=>{}));$('ms').hidden=!navigator.share;$('ms').addEventListener('click',()=>navigator.share({title:'A ticket to 2027',text:'You have a ticket to 2027. Ready to board?',url:$('mb').dataset.u}).catch(()=>{}));addEventListener('hashchange',mine);$('m2b').addEventListener('click',()=>freeOn($('m2').dataset.i));
 const wrap=(x,q,X,Y,W,lh,max)=>{let l='',n=0;for(const w of String(q).split(' ')){if(l&&x.measureText(l+' '+w).width>W){x.fillText(l,X,Y+n++*lh);l=w;if(n>=max)return}else l=l?l+' '+w:w}x.fillText(l,X,Y+n*lh)};
 const seat=(n,c)=>c=='e'?'38E, by the toilet':S[[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%S.length];
 const picture=async d=>{const F='Unbounded, sans-serif',G='"Golos Text", sans-serif';await Promise.allSettled([document.fonts.load('700 60px Unbounded','2027Ticket'),document.fonts.load('700 30px "Golos Text"','Ticket'),document.fonts.load('400 24px "Golos Text"','Ticket')]);
@@ -355,7 +367,7 @@ $('rb').addEventListener('click',()=>{if(!demo&&shown){$('nm').value='';$('fr').
 $('rm').addEventListener('click',()=>{if(shown){$('bn').value=`The ${shown.n} Express`;own()}rv.close();window.focusBoard?.()});
 setInterval(lock,1000);
 const arrive=()=>{const q=location.hash.match(/^#b=([\w-]{8,2000})$/);if(!q)return;try{const o=unpack(q[1]),z=(k,n)=>String(o[k]??'').slice(0,n);open({n:z('n',28)||'Friend',f:z('f',28),g:z('g',60),l:z('l',48),t:z('t',48),c:T[o.c]&&o.c!='e'?o.c:'b',m:o.m?1:0},false)}catch(e){}};
-addEventListener('hashchange',arrive);addEventListener('pageshow',()=>{draw();ord2()});ord2();arrive();
+addEventListener('hashchange',arrive);addEventListener('pageshow',()=>{draw();ord2()});ord2();arrive();freeHash();
 draw();own();tick();poll();
 $('cta').addEventListener('click',()=>{$('f').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})});
 const seen=new Set(),co=new IntersectionObserver(q=>{q.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('cta').classList.toggle('off',seen.size>0)});[$('f'),document.querySelector('.vw'),document.querySelector('.own')].forEach(e=>co.observe(e));
