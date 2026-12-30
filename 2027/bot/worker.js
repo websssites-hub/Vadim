@@ -20,6 +20,8 @@ const pack = o => { let b = ''; new TextEncoder().encode(JSON.stringify(o)).forE
 const unpack = q => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0))));
 const clean = d => ({ n: cut(d.n, 28) || 'Друг', f: cut(d.f, 28), g: cut(d.g, 60), l: cut(d.l, 48), t: cut(d.t, 48), m: d.m ? 1 : 0, c: CLASS[d.c] ? d.c : 'b' });
 
+const newId = () => crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+
 const api = async (env, method, body) => {
   const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   return r.json();
@@ -51,11 +53,11 @@ const board = async (env, raw, sum, url = '', l = '') => {
   const en = l == 'en', s = await load(env, l), t = okName(raw), name = en && t != raw ? 'Mystery passenger' : t;
   s.total += sum; s.flights.push({ n: name, s: sum }); s.flights = s.flights.slice(-200);
   let star = false;
-  if (Date.now() < (en ? Date.UTC(2027, 0, 1, 8) : Date.UTC(2026, 11, 31, 21)) && (!s.top || sum >= s.top.s + (en ? 2 : 5))) { s.top = { n: name, s: sum, url: /^https:\/\//.test(url) ? url : '' }; star = true; }
+  if (Date.now() < (en ? Date.UTC(2027, 0, 1, 8) : Date.UTC(2026, 11, 31, 21)) && sum > 0 && (!s.top || sum >= s.top.s + (en ? 2 : 5))) { s.top = { n: name, s: sum, url: /^https:\/\//.test(url) ? url : '' }; star = true; }
   await save(env, s, l); return { s, star };
 };
 
-const TERMS = `Условия «Оливье Авиа»\n\n1. Это шуточный цифровой сувенир, не проездной документ.\n2. После оплаты сразу приходит ссылка на билет. Имя появляется на карте сайта.\n3. Если ссылка не открылась или пришла с ошибкой, исправим или вернём звёзды.\n4. Звезду на ёлке держит тот, кто заплатил больше всех. Если сумму перебили, оплата не возвращается.\n\nОплачивая, ты соглашаешься с этими условиями.`;
+const TERMS = `Условия «Оливье Авиа»\n\n1. Это шуточный цифровой сувенир, не проездной документ.\n2. После оплаты сразу приходит ссылка на билет. Имя появляется на карте сайта.\n3. Если ссылка не открылась или пришла с ошибкой, исправим или вернём звёзды.\n4. К билету классов Бизнес и Первый даём второй, класса Бизнес, бесплатно. Один раз на заказ.\n5. Звезду на ёлке держит тот, кто заплатил больше всех. Если сумму перебили, оплата не возвращается.\n\nОплачивая, ты соглашаешься с этими условиями.`;
 const HELP = `Вопросы по оплате: ${HUMAN}. Пришли дату платежа и имя пассажира. Поддержка Telegram с этими покупками помочь не сможет.`;
 
 const bill = (id, o) => {
@@ -78,9 +80,12 @@ async function message(env, m) {
       const { star } = await board(env, o.name, o.sum, o.url);
       await say(env, chat, `Борт «${okName(o.name)}» в воздухе!${star ? `\n\nЗвезда на ёлке теперь твоя. Хочешь ссылку на ней? Пришли адрес страницы ${HUMAN}.` : ''}`, { reply_markup: { inline_keyboard: [[{ text: 'Увидеть на карте', url: SITE + '#map' }]] } });
     } else {
+      await env.KV.put('order:' + id, JSON.stringify(o), { expirationTtl: 5184000 });
+      await env.KV.put('paid:' + id, '1', { expirationTtl: 5184000 });
       await board(env, first(o.d.n), CLASS[o.d.c][1]);
       const link = `${SITE}#b=${pack(o.d)}`;
-      await say(env, chat, `Билет готов! ${o.d.f ? 'Отправь эту ссылку: ' + o.d.n + ' пройдёт посадку и увидит, что внутри.' : 'Открой ссылку и проходи на посадку.'}\n\n${link}\n\nСамолёт появится на карте в течение минуты.`, { reply_markup: { inline_keyboard: [
+      await say(env, chat, `Билет готов! ${o.d.f ? 'Отправь эту ссылку: ' + o.d.n + ' пройдёт посадку и увидит, что внутри.' : 'Открой ссылку и проходи на посадку.'}\n\n${link}\n\nСамолёт появится на карте в течение минуты.\n\nИ ещё: второй билет для тебя бесплатный. Кого возьмёшь с собой?`, { reply_markup: { inline_keyboard: [
+        [{ text: 'Оформить второй бесплатно', url: SITE + '#free=' + id }],
         [{ text: 'Отправить другу', url: 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Тебе билет в 2027. Проходи на посадку') }],
         [{ text: 'Самолёт на карте', url: SITE + '#map' }]] } });
     }
@@ -106,7 +111,14 @@ async function message(env, m) {
     if (code) {
       let d; try { d = clean(unpack(code[1])); } catch { return say(env, chat, 'Код повреждён. Попроси клиента прислать заказ ещё раз.'); }
       const sum = CLASS[d.c][1];
-      await say(env, chat, `Билет готов! Отправь эту ссылку другу:\n\n${SITE}#b=${pack(d)}`);
+      let more = '';
+      if (d.c != 'g') { // второй билет бесплатно, как и при оплате звёздами
+        const id = newId();
+        await env.KV.put('order:' + id, JSON.stringify({ kind: 'ticket', d }), { expirationTtl: 5184000 });
+        await env.KV.put('paid:' + id, '1', { expirationTtl: 5184000 });
+        more = `\n\nВторой билет для тебя бесплатный, оформи его здесь:\n${SITE}#free=${id}`;
+      }
+      await say(env, chat, `Билет готов! Отправь эту ссылку другу:\n\n${SITE}#b=${pack(d)}${more}`);
       return say(env, chat, `Добавить «${first(d.n)}» на карту, ${sum} BYN?`, { reply_markup: { inline_keyboard: [[{ text: 'Да, на карту', callback_data: `add|${sum}|${first(d.n)}`.slice(0, 40) }]] } });
     }
     let q;
@@ -133,7 +145,24 @@ export default {
       const id = u.searchParams.get('id') || '';
       if (!/^[a-z0-9]{20}$/.test(id) || !(await env.KV.get('paid:' + id))) return json({ paid: false });
       const o = await env.KV.get('order:' + id, 'json');
-      return json({ paid: true, ...(o?.d ? { link: `${SITE}en/#b=${pack(o.d)}` } : {}) });
+      return json({ paid: true, ...(o?.d ? { link: `${SITE}${o.l == 'en' ? 'en/' : ''}#b=${pack(o.d)}` } : {}) });
+    }
+
+    // второй билет бесплатно: один раз на каждый оплаченный билет, всегда класс Бизнес, на счёт карты не влияет
+    if (u.pathname == '/second') {
+      let b = {};
+      if (req.method == 'POST') { const raw = await req.text(); if (raw.length > 3000) return json({ ok: false }, 413); try { b = JSON.parse(raw) || {}; } catch { return json({ ok: false }, 400); } }
+      const id = String(b.id || u.searchParams.get('id') || '');
+      const o = /^[a-z0-9]{20}$/.test(id) && await env.KV.get('paid:' + id) ? await env.KV.get('order:' + id, 'json') : null;
+      if (!o?.d) return json({ ok: false });
+      const to = c => `${SITE}${o.l == 'en' ? 'en/' : ''}#b=${c}`, used = await env.KV.get('two:' + id);
+      if (used || req.method != 'POST') return json({ ok: true, ...(used ? { link: to(used) } : {}) });
+      if (!cut(b.d?.n, 28)) return json({ ok: false }, 400);
+      const d = { ...clean(b.d), c: 'b' }, code = pack(d);
+      await env.KV.put('two:' + id, code, { expirationTtl: 5184000 });
+      await board(env, first(d.n), 0, '', o.l);
+      await tell(env, `Второй билет, бесплатный: ${d.n}. К заказу: ${o.d.n}`);
+      return json({ ok: true, link: to(code) });
     }
 
     // уведомление Payhip об оплате; подпись это sha256 от ключа API
@@ -165,7 +194,7 @@ export default {
       const raw = await req.text(); if (raw.length > 3000) return json({ error: 'big' }, 413);
       let b; try { b = JSON.parse(raw); } catch { return json({ error: 'json' }, 400); }
       if (b.kind != 'plane' && b.d?.c == 'g') return json({ error: 'group' }, 400); // групповой билет собирает человек
-      const id = crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+      const id = newId();
       const o = b.kind == 'plane'
         ? { kind: 'plane', name: cut(b.name, 30) || 'Без имени', sum: Math.min(b.l == 'en' ? 5000 : 588, Math.max(1, Math.round(+b.sum || 1))), url: '' }
         : { kind: 'ticket', d: clean(b.d || {}) };
